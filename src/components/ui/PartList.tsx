@@ -63,7 +63,7 @@ export function PartList() {
                 onBlur={() => setHovered(null)}
                 className="flex min-h-11 min-w-0 flex-1 flex-col items-start justify-center rounded-xl px-2.5 py-1 text-left hover:bg-cream-deep disabled:cursor-not-allowed disabled:opacity-60"
               >
-                <span className="w-full truncate font-medium text-ink">
+                <span className="line-clamp-2 w-full font-medium leading-snug text-ink">
                   {localize(ing.name, lang)}
                   {!ing.verified && (
                     <span className="ml-1 text-xs" title={t('unverifiedHint')} aria-label={t('unverified')}>

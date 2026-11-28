@@ -1,0 +1,141 @@
+{
+  "id": "pizza",
+  "order": 2,
+  "emoji": "🍕",
+  "name": { "th": "พิซซ่าเปปเปอโรนี (1 ชิ้น)", "en": "Pepperoni pizza (1 slice)" },
+  "description": {
+    "th": "พิซซ่า 1 ชิ้น (1/8 ถาด 14 นิ้ว) ซอสมะเขือเทศ มอสซาเรลลา เปปเปอโรนี พริกหยวก มะกอกดำ",
+    "en": "One slice (1/8 of a 14\" pie) with tomato sauce, mozzarella, pepperoni, green pepper and olives"
+  },
+  "explodeGap": 0.4,
+  "cameraDistance": 7,
+  "ingredients": [
+    {
+      "id": "crust",
+      "name": { "th": "แป้งพิซซ่า (อบ)", "en": "Pizza crust (baked)" },
+      "part": "PizzaCrust",
+      "unitName": { "th": "ชิ้น", "en": "slice" },
+      "unitGrams": 60,
+      "defaultUnits": 1,
+      "minUnits": 1,
+      "maxUnits": 1,
+      "unitMode": "stack",
+      "thickness": 0.14,
+      "per100g": { "kcal": 259, "protein": 9.49, "carbs": 48.11, "fat": 2.73, "sugar": 4.69, "fiber": 2.1, "sodiumMg": 618 },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 174913,
+        "description": "Bread, Italian",
+        "url": "https://fdc.nal.usda.gov/food-details/174913/nutrients",
+        "note": "Proxy: SR Legacy has no plain baked pizza crust, so Italian bread (similar lean yeast dough) is used. 60 g per slice is an estimate."
+      },
+      "verified": false
+    },
+    {
+      "id": "sauce",
+      "name": { "th": "ซอสพิซซ่า", "en": "Pizza sauce" },
+      "part": "PizzaSauce",
+      "unitName": { "th": "ช้อนโต๊ะ", "en": "tbsp" },
+      "unitGrams": 16,
+      "defaultUnits": 2,
+      "minUnits": 0,
+      "maxUnits": 4,
+      "unitMode": "scale",
+      "thickness": 0.035,
+      "yOffset": -0.005,
+      "per100g": { "kcal": 54, "protein": 2.18, "carbs": 8.66, "fat": 1.15, "sugar": 3.78, "fiber": 2, "sodiumMg": 348 },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 172880,
+        "description": "Sauce, pizza, canned, ready-to-serve",
+        "url": "https://fdc.nal.usda.gov/food-details/172880/nutrients",
+        "note": "USDA portion: 1/4 cup = 63 g → 1 tbsp ≈ 16 g"
+      },
+      "verified": true
+    },
+    {
+      "id": "mozzarella",
+      "name": { "th": "มอสซาเรลลาชีส", "en": "Mozzarella cheese" },
+      "part": "Mozzarella",
+      "unitName": { "th": "ออนซ์", "en": "oz" },
+      "unitGrams": 28,
+      "defaultUnits": 1,
+      "minUnits": 0,
+      "maxUnits": 3,
+      "unitMode": "stack",
+      "thickness": 0.06,
+      "per100g": { "kcal": 299, "protein": 22.17, "carbs": 2.4, "fat": 22.14, "sugar": 0, "fiber": 0, "sodiumMg": 486 },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 170845,
+        "description": "Cheese, mozzarella, whole milk",
+        "url": "https://fdc.nal.usda.gov/food-details/170845/nutrients",
+        "note": "USDA portion: 1 oz = 28.35 g"
+      },
+      "verified": true
+    },
+    {
+      "id": "pepperoni",
+      "name": { "th": "เปปเปอโรนี", "en": "Pepperoni" },
+      "part": "Pepperoni",
+      "unitName": { "th": "แผ่น", "en": "slice" },
+      "unitGrams": 2,
+      "defaultUnits": 6,
+      "minUnits": 0,
+      "maxUnits": 12,
+      "unitMode": "count",
+      "thickness": 0.04,
+      "per100g": { "kcal": 504, "protein": 19.25, "carbs": 1.18, "fat": 46.28, "sugar": 0, "fiber": 0, "sodiumMg": 1582 },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 174575,
+        "description": "Pepperoni, beef and pork, sliced",
+        "url": "https://fdc.nal.usda.gov/food-details/174575/nutrients",
+        "note": "USDA portion: 1 piece = 2 g"
+      },
+      "verified": true
+    },
+    {
+      "id": "greenPepper",
+      "name": { "th": "พริกหยวกเขียว", "en": "Green bell pepper" },
+      "part": "GreenPepper",
+      "unitName": { "th": "แว่น", "en": "ring" },
+      "unitGrams": 5,
+      "defaultUnits": 3,
+      "minUnits": 0,
+      "maxUnits": 6,
+      "unitMode": "count",
+      "thickness": 0.05,
+      "per100g": { "kcal": 20, "protein": 0.86, "carbs": 4.64, "fat": 0.17, "sugar": 2.4, "fiber": 1.7, "sodiumMg": 3 },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 170427,
+        "description": "Peppers, sweet, green, raw",
+        "url": "https://fdc.nal.usda.gov/food-details/170427/nutrients",
+        "note": "5 g per thin ring is an estimate"
+      },
+      "verified": true
+    },
+    {
+      "id": "olives",
+      "name": { "th": "มะกอกดำ", "en": "Black olives" },
+      "part": "Olives",
+      "unitName": { "th": "ลูก", "en": "olive" },
+      "unitGrams": 4.4,
+      "defaultUnits": 4,
+      "minUnits": 0,
+      "maxUnits": 8,
+      "unitMode": "count",
+      "thickness": 0.07,
+      "per100g": { "kcal": 116, "protein": 0.84, "carbs": 6.04, "fat": 10.9, "sugar": 0, "fiber": 1.6, "sodiumMg": 735 },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 169094,
+        "description": "Olives, ripe, canned (small-extra large)",
+        "url": "https://fdc.nal.usda.gov/food-details/169094/nutrients",
+        "note": "USDA portion: 1 large = 4.4 g"
+      },
+      "verified": true
+    }
+  ]
+}

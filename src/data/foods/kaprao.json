@@ -1,0 +1,308 @@
+{
+  "id": "kaprao",
+  "order": 3,
+  "emoji": "🍳",
+  "name": {
+    "th": "ข้าวกะเพราหมูสับไข่ดาว",
+    "en": "Thai holy basil pork with rice & fried egg"
+  },
+  "description": {
+    "th": "ข้าวสวย หมูสับผัดกะเพรา พริก น้ำปลา ซอสหอยนางรม น้ำมัน และไข่ดาว",
+    "en": "Jasmine rice, minced pork stir-fried with holy basil, chilli, fish sauce, oyster sauce, oil, topped with a fried egg"
+  },
+  "base": {
+    "part": "Plate",
+    "thickness": 0.12
+  },
+  "explodeGap": 0.45,
+  "cameraDistance": 8.5,
+  "ingredients": [
+    {
+      "id": "rice",
+      "name": {
+        "th": "ข้าวสวย",
+        "en": "Steamed rice"
+      },
+      "part": "RiceMound",
+      "unitName": {
+        "th": "ทัพพี",
+        "en": "scoop"
+      },
+      "unitGrams": 60,
+      "defaultUnits": 3,
+      "minUnits": 0,
+      "maxUnits": 5,
+      "unitMode": "scale",
+      "thickness": 0.75,
+      "per100g": {
+        "kcal": 130,
+        "protein": 2.69,
+        "carbs": 28.17,
+        "fat": 0.28,
+        "sugar": 0.05,
+        "fiber": 0.4,
+        "sodiumMg": 1
+      },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 168878,
+        "description": "Rice, white, long-grain, regular, enriched, cooked",
+        "url": "https://fdc.nal.usda.gov/food-details/168878/nutrients",
+        "note": "Jasmine rice is a long-grain white rice. 1 ทัพพี ≈ 60 g is a common Thai serving estimate."
+      },
+      "verified": true
+    },
+    {
+      "id": "oil",
+      "name": {
+        "th": "น้ำมันพืช (ที่ใช้ผัด)",
+        "en": "Cooking oil (for frying)"
+      },
+      "part": "OilGlaze",
+      "unitName": {
+        "th": "ช้อนโต๊ะ",
+        "en": "tbsp"
+      },
+      "unitGrams": 13.6,
+      "defaultUnits": 1,
+      "minUnits": 0,
+      "maxUnits": 3,
+      "unitMode": "scale",
+      "thickness": 0.03,
+      "yOffset": -0.45,
+      "per100g": {
+        "kcal": 884,
+        "protein": 0,
+        "carbs": 0,
+        "fat": 100,
+        "sugar": 0,
+        "fiber": 0,
+        "sodiumMg": 0
+      },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 171411,
+        "description": "Oil, soybean, salad or cooking",
+        "url": "https://fdc.nal.usda.gov/food-details/171411/nutrients",
+        "note": "USDA portion: 1 tbsp = 13.6 g. Hidden inside the dish — shown as its own layer when exploded."
+      },
+      "verified": true
+    },
+    {
+      "id": "fishSauce",
+      "name": {
+        "th": "น้ำปลา",
+        "en": "Fish sauce"
+      },
+      "part": "FishSauce",
+      "unitName": {
+        "th": "ช้อนชา",
+        "en": "tsp"
+      },
+      "unitGrams": 6,
+      "defaultUnits": 2,
+      "minUnits": 0,
+      "maxUnits": 4,
+      "unitMode": "scale",
+      "thickness": 0.03,
+      "yOffset": -0.45,
+      "per100g": {
+        "kcal": 35,
+        "protein": 5.06,
+        "carbs": 3.64,
+        "fat": 0.01,
+        "sugar": 3.64,
+        "fiber": 0,
+        "sodiumMg": 7851
+      },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 174531,
+        "description": "Sauce, fish, ready-to-serve",
+        "url": "https://fdc.nal.usda.gov/food-details/174531/nutrients",
+        "note": "USDA portion: 1 tbsp = 18 g → 1 tsp = 6 g"
+      },
+      "verified": true
+    },
+    {
+      "id": "oysterSauce",
+      "name": {
+        "th": "ซอสหอยนางรม",
+        "en": "Oyster sauce"
+      },
+      "part": "OysterSauce",
+      "unitName": {
+        "th": "ช้อนชา",
+        "en": "tsp"
+      },
+      "unitGrams": 6,
+      "defaultUnits": 1,
+      "minUnits": 0,
+      "maxUnits": 4,
+      "unitMode": "scale",
+      "thickness": 0.03,
+      "yOffset": -0.45,
+      "per100g": {
+        "kcal": 51,
+        "protein": 1.35,
+        "carbs": 10.92,
+        "fat": 0.25,
+        "sugar": 0,
+        "fiber": 0.3,
+        "sodiumMg": 2733
+      },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 174529,
+        "description": "Sauce, oyster, ready-to-serve",
+        "url": "https://fdc.nal.usda.gov/food-details/174529/nutrients",
+        "note": "USDA portion: 1 tbsp = 18 g → 1 tsp = 6 g. USDA lists 0 g sugar for this item."
+      },
+      "verified": true
+    },
+    {
+      "id": "pork",
+      "name": {
+        "th": "หมูสับผัด",
+        "en": "Stir-fried minced pork"
+      },
+      "part": "PorkMince",
+      "unitName": {
+        "th": "ส่วน",
+        "en": "portion"
+      },
+      "unitGrams": 40,
+      "defaultUnits": 2,
+      "minUnits": 0,
+      "maxUnits": 4,
+      "unitMode": "scale",
+      "thickness": 0.35,
+      "yOffset": -0.22,
+      "per100g": {
+        "kcal": 297,
+        "protein": 25.69,
+        "carbs": 0,
+        "fat": 20.77,
+        "sugar": 0,
+        "fiber": 0,
+        "sodiumMg": 73
+      },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 167903,
+        "description": "Pork, fresh, ground, cooked",
+        "url": "https://fdc.nal.usda.gov/food-details/167903/nutrients",
+        "note": "Weight is cooked meat; 80 g per plate is an estimate"
+      },
+      "verified": true
+    },
+    {
+      "id": "basil",
+      "name": {
+        "th": "ใบกะเพรา",
+        "en": "Holy basil leaves"
+      },
+      "part": "HolyBasil",
+      "unitName": {
+        "th": "ยอด",
+        "en": "sprig"
+      },
+      "unitGrams": 2.5,
+      "defaultUnits": 4,
+      "minUnits": 0,
+      "maxUnits": 8,
+      "unitMode": "count",
+      "thickness": 0.12,
+      "yOffset": -0.12,
+      "per100g": {
+        "kcal": 23,
+        "protein": 3.15,
+        "carbs": 2.65,
+        "fat": 0.64,
+        "sugar": 0.3,
+        "fiber": 1.6,
+        "sodiumMg": 4
+      },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 172232,
+        "description": "Basil, fresh",
+        "url": "https://fdc.nal.usda.gov/food-details/172232/nutrients",
+        "note": "Proxy: USDA has sweet basil, not Thai holy basil (Ocimum tenuiflorum). 1 sprig = 5 leaves = 2.5 g (USDA portion: 5 leaves = 2.5 g)."
+      },
+      "verified": false
+    },
+    {
+      "id": "chili",
+      "name": {
+        "th": "พริกขี้หนู",
+        "en": "Bird's eye chilli"
+      },
+      "part": "Chili",
+      "unitName": {
+        "th": "เม็ด",
+        "en": "chilli"
+      },
+      "unitGrams": 1,
+      "defaultUnits": 4,
+      "minUnits": 0,
+      "maxUnits": 10,
+      "unitMode": "count",
+      "thickness": 0.08,
+      "yOffset": -0.08,
+      "per100g": {
+        "kcal": 40,
+        "protein": 1.87,
+        "carbs": 8.81,
+        "fat": 0.44,
+        "sugar": 5.3,
+        "fiber": 1.5,
+        "sodiumMg": 9
+      },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 170106,
+        "description": "Peppers, hot chili, red, raw",
+        "url": "https://fdc.nal.usda.gov/food-details/170106/nutrients",
+        "note": "Proxy: generic red hot chilli used for bird's eye chilli; ~1 g per chilli is an estimate."
+      },
+      "verified": false
+    },
+    {
+      "id": "egg",
+      "name": {
+        "th": "ไข่ดาว",
+        "en": "Fried egg"
+      },
+      "part": "FriedEgg",
+      "unitName": {
+        "th": "ฟอง",
+        "en": "egg"
+      },
+      "unitGrams": 46,
+      "defaultUnits": 1,
+      "minUnits": 0,
+      "maxUnits": 2,
+      "unitMode": "count",
+      "thickness": 0.26,
+      "yOffset": -0.08,
+      "per100g": {
+        "kcal": 196,
+        "protein": 13.61,
+        "carbs": 0.83,
+        "fat": 14.84,
+        "sugar": 0.4,
+        "fiber": 0,
+        "sodiumMg": 207
+      },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 173423,
+        "description": "Egg, whole, cooked, fried",
+        "url": "https://fdc.nal.usda.gov/food-details/173423/nutrients",
+        "note": "USDA portion: 1 large = 46 g. Thai-style deep-fried eggs absorb more oil than this."
+      },
+      "verified": true
+    }
+  ]
+}

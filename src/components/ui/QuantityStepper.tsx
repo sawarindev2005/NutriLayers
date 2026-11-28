@@ -26,7 +26,7 @@ export function QuantityStepper({ ingredient }: { ingredient: Ingredient }) {
       >
         −
       </button>
-      <output className="w-16 text-center text-sm leading-tight text-ink" aria-live="polite">
+      <output className="w-[4.5rem] text-center text-sm leading-tight text-ink" aria-live="polite">
         <span className="tabular block font-semibold">
           {n === 0 ? t('removed') : `${formatNumber(n, lang)} ${unit}`}
         </span>

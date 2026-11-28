@@ -6,6 +6,7 @@ import { useAppStore, useCurrentFood } from '../../store/useAppStore';
 import { AnimatedNumber } from './AnimatedNumber';
 import { DailyValueBars } from './DailyValueBars';
 import { MacroDonut } from './MacroDonut';
+import { FoodIcon } from '../../lib/icons';
 
 /** Whole-dish totals, updated live as quantities change, with % Daily Value bars. */
 export function TotalSummary() {
@@ -22,8 +23,8 @@ export function TotalSummary() {
           <h2 id="total-title" className="text-lg font-bold text-ink">
             {t('totalTitle')}
           </h2>
-          <p className="text-sm text-ink-soft">
-            {food.emoji} {localize(food.name, lang)}
+          <p className="flex items-center gap-1.5 text-sm text-ink-soft">
+            <FoodIcon name={food.icon} size={16} /> {localize(food.name, lang)}
           </p>
         </div>
         <div className="text-right">

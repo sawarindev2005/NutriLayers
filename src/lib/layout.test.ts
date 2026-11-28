@@ -24,7 +24,7 @@ function ing(id: string, over: Partial<Ingredient> = {}): Ingredient {
 const food: Food = {
   id: 'test',
   order: 1,
-  emoji: '🧪',
+  icon: 'ForkKnife',
   name: { th: 't', en: 't' },
   description: { th: 't', en: 't' },
   explodeGap: 0.5,

@@ -2,7 +2,7 @@
   "id": "protein",
   "order": 2,
   "macro": "protein",
-  "emoji": "🍗",
+  "icon": "Egg",
   "name": {
     "th": "โปรตีน",
     "en": "Protein"
@@ -18,7 +18,7 @@
         "th": "อกไก่ (อบ)",
         "en": "Chicken breast (roasted)"
       },
-      "emoji": "🍗",
+      "icon": "Bird",
       "model": "ChickenBreast",
       "serving": {
         "name": {
@@ -50,7 +50,7 @@
         "th": "สะโพกไก่ (อบ ไม่มีหนัง)",
         "en": "Chicken thigh (roasted, skinless)"
       },
-      "emoji": "🍗",
+      "icon": "Bird",
       "model": "ChickenThigh",
       "serving": {
         "name": {
@@ -82,7 +82,7 @@
         "th": "หมูสันใน (อบ)",
         "en": "Pork tenderloin (roasted)"
       },
-      "emoji": "🥩",
+      "icon": "ForkKnife",
       "model": "PorkTenderloin",
       "serving": {
         "name": {
@@ -114,7 +114,7 @@
         "th": "เนื้อวัวสันนอก (ย่าง)",
         "en": "Beef top sirloin (broiled)"
       },
-      "emoji": "🥩",
+      "icon": "Cow",
       "model": "Steak",
       "serving": {
         "name": {
@@ -146,7 +146,7 @@
         "th": "แซลมอน (อบ)",
         "en": "Salmon, farmed (cooked)"
       },
-      "emoji": "🐟",
+      "icon": "Fish",
       "model": "SalmonFillet",
       "serving": {
         "name": {
@@ -178,7 +178,7 @@
         "th": "ปลานิล (อบ)",
         "en": "Tilapia (cooked)"
       },
-      "emoji": "🐟",
+      "icon": "FishSimple",
       "model": "TilapiaFillet",
       "serving": {
         "name": {
@@ -210,7 +210,7 @@
         "th": "กุ้ง (สุก)",
         "en": "Shrimp (cooked)"
       },
-      "emoji": "🦐",
+      "icon": "Shrimp",
       "model": "Shrimp",
       "serving": {
         "name": {
@@ -246,7 +246,7 @@
         "th": "ไข่ต้ม",
         "en": "Hard-boiled egg"
       },
-      "emoji": "🥚",
+      "icon": "Egg",
       "model": "BoiledEgg",
       "serving": {
         "name": {
@@ -278,7 +278,7 @@
         "th": "เต้าหู้แข็ง",
         "en": "Firm tofu"
       },
-      "emoji": "🧈",
+      "icon": "Cube",
       "model": "Tofu",
       "serving": {
         "name": {
@@ -310,7 +310,7 @@
         "th": "ปลาหมึก (ดิบ)",
         "en": "Squid (raw)"
       },
-      "emoji": "🦑",
+      "icon": "FishSimple",
       "model": "SquidRings",
       "serving": {
         "name": {

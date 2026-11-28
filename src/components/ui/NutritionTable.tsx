@@ -4,6 +4,8 @@ import { useT } from '../../lib/hooks';
 import type { NutrientKey } from '../../lib/types';
 import { useAppStore, useCurrentFood } from '../../store/useAppStore';
 import { QuantityStepper } from './QuantityStepper';
+import { FoodIcon } from '../../lib/icons';
+import { UnverifiedMark } from './UnverifiedMark';
 
 const COLUMNS: { key: NutrientKey; unit: string; decimals: number }[] = [
   { key: 'kcal', unit: 'kcal', decimals: 0 },
@@ -27,7 +29,9 @@ export function NutritionTable() {
     <div className="overflow-x-auto rounded-2xl border border-line bg-paper">
       <table className="w-full min-w-[46rem] text-sm">
         <caption className="px-4 pt-3 text-left font-bold text-ink">
-          {food.emoji} {localize(food.name, lang)}
+          <span className="inline-flex items-center gap-2">
+            <FoodIcon name={food.icon} size={20} /> {localize(food.name, lang)}
+          </span>
         </caption>
         <thead>
           <tr className="border-b border-line text-left text-xs text-ink-soft">
@@ -47,7 +51,7 @@ export function NutritionTable() {
               <tr key={ing.id} className="border-b border-line/60">
                 <th scope="row" className="px-4 py-2 text-left font-medium text-ink">
                   {localize(ing.name, lang)}
-                  {!ing.verified && <span title={t('unverifiedHint')}> ⚠</span>}
+                  {!ing.verified && <UnverifiedMark />}
                 </th>
                 <td className="px-2 py-1">
                   <QuantityStepper ingredient={ing} />

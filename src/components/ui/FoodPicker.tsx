@@ -2,6 +2,7 @@ import { getFoods } from '../../lib/foodRepository';
 import { localize } from '../../lib/i18n';
 import { useT } from '../../lib/hooks';
 import { useAppStore } from '../../store/useAppStore';
+import { FoodIcon } from '../../lib/icons';
 
 /** Menu switcher. Every JSON file in src/data/foods appears here automatically. */
 export function FoodPicker() {
@@ -31,9 +32,7 @@ export function FoodPicker() {
                   active ? 'bg-ink text-paper shadow' : 'text-ink hover:bg-mist'
                 }`}
               >
-                <span aria-hidden="true" className="text-lg leading-none">
-                  {food.emoji}
-                </span>
+                <FoodIcon name={food.icon} size={18} />
                 <span className="max-w-[9rem] truncate">{shortName(name)}</span>
               </button>
             </li>

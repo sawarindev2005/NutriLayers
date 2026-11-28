@@ -5,6 +5,8 @@ import { MACROS } from '../../lib/macros';
 import type { CatalogItem, CatalogMacro } from '../../lib/types';
 import { useAppStore } from '../../store/useAppStore';
 import { MacroIcon } from '../ui/MacroIcon';
+import { FoodIcon } from '../../lib/icons';
+import { UnverifiedMark } from '../ui/UnverifiedMark';
 
 export type Basis = 'per100g' | 'perServing';
 
@@ -30,13 +32,13 @@ export function CatalogCard({ item, basis, highlight }: { item: CatalogItem; bas
       className="group flex h-full w-full flex-col rounded-2xl border border-line bg-paper p-3 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-ink/40 hover:shadow-md"
     >
       <div className="flex items-start gap-3">
-        <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-mist text-2xl" aria-hidden="true">
-          {item.emoji}
+        <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-mist text-ink">
+          <FoodIcon name={item.icon} size={26} />
         </span>
         <span className="min-w-0 flex-1">
           <span className="block font-semibold leading-snug text-ink">
             {localize(item.name, lang)}
-            {!item.verified && <span title={t('unverifiedHint')}> ⚠</span>}
+            {!item.verified && <UnverifiedMark />}
           </span>
           <span className="block truncate text-xs text-ink-soft">{localize(item.name, lang === 'th' ? 'en' : 'th')}</span>
         </span>

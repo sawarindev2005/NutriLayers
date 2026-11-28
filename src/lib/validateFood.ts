@@ -10,6 +10,7 @@ export function validateFood(food: Food): string[] {
 
   if (!food.id) errors.push(where('missing "id"'));
   if (!food.name?.th || !food.name?.en) errors.push(where('"name" needs th and en'));
+  if (!food.icon) errors.push(where('missing "icon" (a name from src/lib/icons.tsx)'));
   if (!(food.explodeGap >= 0)) errors.push(where('"explodeGap" must be >= 0'));
   if (!(food.cameraDistance > 0)) errors.push(where('"cameraDistance" must be > 0'));
   if (!Array.isArray(food.ingredients) || food.ingredients.length === 0) {

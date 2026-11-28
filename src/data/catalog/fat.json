@@ -2,7 +2,7 @@
   "id": "fat",
   "order": 3,
   "macro": "fat",
-  "emoji": "🥑",
+  "icon": "Drop",
   "name": {
     "th": "ไขมัน",
     "en": "Fat"
@@ -18,7 +18,7 @@
         "th": "อะโวคาโด",
         "en": "Avocado"
       },
-      "emoji": "🥑",
+      "icon": "Avocado",
       "model": "AvocadoHalf",
       "serving": {
         "name": {
@@ -50,7 +50,7 @@
         "th": "น้ำมันมะกอก",
         "en": "Olive oil"
       },
-      "emoji": "🫒",
+      "icon": "Drop",
       "model": "OliveOil",
       "serving": {
         "name": {
@@ -82,7 +82,7 @@
         "th": "ถั่วลิสงอบ",
         "en": "Dry-roasted peanuts"
       },
-      "emoji": "🥜",
+      "icon": "Nut",
       "model": "Peanuts",
       "serving": {
         "name": {
@@ -114,7 +114,7 @@
         "th": "อัลมอนด์",
         "en": "Almonds"
       },
-      "emoji": "🌰",
+      "icon": "Nut",
       "model": "Almonds",
       "serving": {
         "name": {
@@ -146,7 +146,7 @@
         "th": "เนย (เค็ม)",
         "en": "Butter, salted"
       },
-      "emoji": "🧈",
+      "icon": "DropHalf",
       "model": "Butter",
       "serving": {
         "name": {
@@ -178,7 +178,7 @@
         "th": "กะทิ",
         "en": "Coconut milk"
       },
-      "emoji": "🥥",
+      "icon": "Jar",
       "model": "CoconutMilk",
       "serving": {
         "name": {
@@ -210,7 +210,7 @@
         "th": "ชีสเชดดาร์",
         "en": "Cheddar cheese"
       },
-      "emoji": "🧀",
+      "icon": "Cheese",
       "model": "CheddarWedge",
       "serving": {
         "name": {

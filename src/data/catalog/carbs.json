@@ -2,7 +2,7 @@
   "id": "carbs",
   "order": 1,
   "macro": "carbs",
-  "emoji": "🍚",
+  "icon": "Grains",
   "name": {
     "th": "คาร์โบไฮเดรต",
     "en": "Carbohydrates"
@@ -18,7 +18,7 @@
         "th": "ข้าวสวย",
         "en": "Steamed white rice"
       },
-      "emoji": "🍚",
+      "icon": "BowlFood",
       "model": "WhiteRice",
       "serving": {
         "name": {
@@ -51,7 +51,7 @@
         "th": "ข้าวกล้อง",
         "en": "Brown rice"
       },
-      "emoji": "🍙",
+      "icon": "BowlFood",
       "model": "BrownRice",
       "serving": {
         "name": {
@@ -83,7 +83,7 @@
         "th": "ข้าวเหนียว",
         "en": "Sticky (glutinous) rice"
       },
-      "emoji": "🍙",
+      "icon": "BowlFood",
       "model": "StickyRice",
       "serving": {
         "name": {
@@ -115,7 +115,7 @@
         "th": "ขนมปังโฮลวีต",
         "en": "Whole-wheat bread"
       },
-      "emoji": "🍞",
+      "icon": "Bread",
       "model": "BreadSlice",
       "serving": {
         "name": {
@@ -147,7 +147,7 @@
         "th": "เส้นก๋วยเตี๋ยว (ลวก)",
         "en": "Rice noodles (cooked)"
       },
-      "emoji": "🍜",
+      "icon": "BowlSteam",
       "model": "RiceNoodles",
       "serving": {
         "name": {
@@ -179,7 +179,7 @@
         "th": "พาสต้า (ต้มสุก)",
         "en": "Pasta (cooked)"
       },
-      "emoji": "🍝",
+      "icon": "BowlSteam",
       "model": "Spaghetti",
       "serving": {
         "name": {
@@ -211,7 +211,7 @@
         "th": "มันฝรั่งต้ม",
         "en": "Boiled potato"
       },
-      "emoji": "🥔",
+      "icon": "CookingPot",
       "model": "Potato",
       "serving": {
         "name": {
@@ -243,7 +243,7 @@
         "th": "มันเทศอบ",
         "en": "Baked sweet potato"
       },
-      "emoji": "🍠",
+      "icon": "CookingPot",
       "model": "SweetPotato",
       "serving": {
         "name": {
@@ -275,7 +275,7 @@
         "th": "ข้าวโอ๊ตต้ม",
         "en": "Oatmeal (cooked with water)"
       },
-      "emoji": "🥣",
+      "icon": "Grains",
       "model": "Oatmeal",
       "serving": {
         "name": {
@@ -307,7 +307,7 @@
         "th": "ข้าวโพดต้ม",
         "en": "Boiled sweet corn"
       },
-      "emoji": "🌽",
+      "icon": "Grains",
       "model": "CornCob",
       "serving": {
         "name": {

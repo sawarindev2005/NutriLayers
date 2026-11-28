@@ -81,7 +81,8 @@ export interface Food {
   id: string;
   /** sort order in the menu picker */
   order: number;
-  emoji: string;
+  /** Phosphor icon name, see src/lib/icons.tsx (e.g. "Hamburger") */
+  icon: string;
   name: LocalizedText;
   description: LocalizedText;
   base?: FoodBase;
@@ -105,7 +106,8 @@ export type CatalogMacro = 'carbs' | 'protein' | 'fat' | 'fiber';
 export interface CatalogItem {
   id: string;
   name: LocalizedText;
-  emoji: string;
+  /** Phosphor icon name, see src/lib/icons.tsx */
+  icon: string;
   /** name of the 3D model in `catalogRegistry.ts` */
   model: string;
   /** a typical serving, e.g. { name: {th:'½ อก', en:'½ breast'}, grams: 86 } */
@@ -122,7 +124,8 @@ export interface CatalogCategory {
   id: string;
   order: number;
   macro: CatalogMacro;
-  emoji: string;
+  /** Phosphor icon name, see src/lib/icons.tsx */
+  icon: string;
   name: LocalizedText;
   description: LocalizedText;
   items: CatalogItem[];

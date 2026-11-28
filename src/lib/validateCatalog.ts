@@ -18,6 +18,7 @@ export function validateCatalog(cat: CatalogCategory): string[] {
     seen.add(item.id);
     if (!item.name?.th || !item.name?.en) errors.push(at('"name" needs th and en'));
     if (!item.model) errors.push(at('missing "model"'));
+    if (!item.icon) errors.push(at('missing "icon" (a name from src/lib/icons.tsx)'));
     if (!(item.serving?.grams > 0) || !item.serving?.name?.th) errors.push(at('"serving" needs name + grams > 0'));
     for (const key of NUTRIENT_KEYS) {
       const v = item.per100g?.[key];

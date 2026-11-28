@@ -1,8 +1,11 @@
 {
   "id": "hamburger",
   "order": 1,
-  "emoji": "🍔",
-  "name": { "th": "แฮมเบอร์เกอร์ชีส", "en": "Cheeseburger" },
+  "icon": "Hamburger",
+  "name": {
+    "th": "แฮมเบอร์เกอร์ชีส",
+    "en": "Cheeseburger"
+  },
   "description": {
     "th": "เบอร์เกอร์เนื้อ ชีสเชดดาร์ ผักสด และซอสมะเขือเทศ",
     "en": "Beef burger with cheddar, fresh veggies and ketchup"
@@ -12,16 +15,30 @@
   "ingredients": [
     {
       "id": "bunBottom",
-      "name": { "th": "ขนมปังล่าง", "en": "Bottom bun" },
+      "name": {
+        "th": "ขนมปังล่าง",
+        "en": "Bottom bun"
+      },
       "part": "BunBottom",
-      "unitName": { "th": "ชิ้น", "en": "piece" },
+      "unitName": {
+        "th": "ชิ้น",
+        "en": "piece"
+      },
       "unitGrams": 22,
       "defaultUnits": 1,
       "minUnits": 0,
       "maxUnits": 1,
       "unitMode": "stack",
       "thickness": 0.32,
-      "per100g": { "kcal": 279, "protein": 9.77, "carbs": 50.12, "fat": 3.91, "sugar": 7.28, "fiber": 1.8, "sodiumMg": 494 },
+      "per100g": {
+        "kcal": 279,
+        "protein": 9.77,
+        "carbs": 50.12,
+        "fat": 3.91,
+        "sugar": 7.28,
+        "fiber": 1.8,
+        "sodiumMg": 494
+      },
       "source": {
         "database": "USDA FoodData Central (SR Legacy)",
         "fdcId": 172796,
@@ -33,16 +50,30 @@
     },
     {
       "id": "ketchup",
-      "name": { "th": "ซอสมะเขือเทศ", "en": "Ketchup" },
+      "name": {
+        "th": "ซอสมะเขือเทศ",
+        "en": "Ketchup"
+      },
       "part": "Sauce",
-      "unitName": { "th": "ช้อนโต๊ะ", "en": "tbsp" },
+      "unitName": {
+        "th": "ช้อนโต๊ะ",
+        "en": "tbsp"
+      },
       "unitGrams": 17,
       "defaultUnits": 1,
       "minUnits": 0,
       "maxUnits": 4,
       "unitMode": "scale",
       "thickness": 0.04,
-      "per100g": { "kcal": 101, "protein": 1.04, "carbs": 27.4, "fat": 0.1, "sugar": 21.3, "fiber": 0.3, "sodiumMg": 907 },
+      "per100g": {
+        "kcal": 101,
+        "protein": 1.04,
+        "carbs": 27.4,
+        "fat": 0.1,
+        "sugar": 21.3,
+        "fiber": 0.3,
+        "sodiumMg": 907
+      },
       "source": {
         "database": "USDA FoodData Central (SR Legacy)",
         "fdcId": 168556,
@@ -53,16 +84,30 @@
     },
     {
       "id": "patty",
-      "name": { "th": "เนื้อวัวบด (สุก)", "en": "Beef patty (cooked)" },
+      "name": {
+        "th": "เนื้อวัวบด (สุก)",
+        "en": "Beef patty (cooked)"
+      },
       "part": "Patty",
-      "unitName": { "th": "ชิ้น", "en": "patty" },
+      "unitName": {
+        "th": "ชิ้น",
+        "en": "patty"
+      },
       "unitGrams": 85,
       "defaultUnits": 1,
       "minUnits": 0,
       "maxUnits": 3,
       "unitMode": "stack",
       "thickness": 0.28,
-      "per100g": { "kcal": 270, "protein": 25.8, "carbs": 0, "fat": 17.8, "sugar": 0, "fiber": 0, "sodiumMg": 75 },
+      "per100g": {
+        "kcal": 270,
+        "protein": 25.8,
+        "carbs": 0,
+        "fat": 17.8,
+        "sugar": 0,
+        "fiber": 0,
+        "sodiumMg": 75
+      },
       "source": {
         "database": "USDA FoodData Central (SR Legacy)",
         "fdcId": 171797,
@@ -74,9 +119,15 @@
     },
     {
       "id": "cheese",
-      "name": { "th": "ชีสเชดดาร์", "en": "Cheddar cheese" },
+      "name": {
+        "th": "ชีสเชดดาร์",
+        "en": "Cheddar cheese"
+      },
       "part": "CheeseSlice",
-      "unitName": { "th": "แผ่น", "en": "slice" },
+      "unitName": {
+        "th": "แผ่น",
+        "en": "slice"
+      },
       "unitGrams": 21,
       "defaultUnits": 1,
       "minUnits": 0,
@@ -84,7 +135,15 @@
       "unitMode": "stack",
       "thickness": 0.05,
       "yOffset": -0.02,
-      "per100g": { "kcal": 410, "protein": 24.25, "carbs": 2.13, "fat": 33.82, "sugar": 0.27, "fiber": 0, "sodiumMg": 644 },
+      "per100g": {
+        "kcal": 410,
+        "protein": 24.25,
+        "carbs": 2.13,
+        "fat": 33.82,
+        "sugar": 0.27,
+        "fiber": 0,
+        "sodiumMg": 644
+      },
       "source": {
         "database": "USDA FoodData Central (SR Legacy)",
         "fdcId": 170899,
@@ -95,16 +154,30 @@
     },
     {
       "id": "pickles",
-      "name": { "th": "แตงกวาดอง", "en": "Dill pickles" },
+      "name": {
+        "th": "แตงกวาดอง",
+        "en": "Dill pickles"
+      },
       "part": "Pickles",
-      "unitName": { "th": "แว่น", "en": "slice" },
+      "unitName": {
+        "th": "แว่น",
+        "en": "slice"
+      },
       "unitGrams": 7,
       "defaultUnits": 3,
       "minUnits": 0,
       "maxUnits": 6,
       "unitMode": "count",
       "thickness": 0.05,
-      "per100g": { "kcal": 12, "protein": 0.5, "carbs": 2.41, "fat": 0.3, "sugar": 1.07, "fiber": 1, "sodiumMg": 809 },
+      "per100g": {
+        "kcal": 12,
+        "protein": 0.5,
+        "carbs": 2.41,
+        "fat": 0.3,
+        "sugar": 1.07,
+        "fiber": 1,
+        "sodiumMg": 809
+      },
       "source": {
         "database": "USDA FoodData Central (SR Legacy)",
         "fdcId": 168558,
@@ -115,16 +188,30 @@
     },
     {
       "id": "tomato",
-      "name": { "th": "มะเขือเทศ", "en": "Tomato" },
+      "name": {
+        "th": "มะเขือเทศ",
+        "en": "Tomato"
+      },
       "part": "TomatoSlices",
-      "unitName": { "th": "แว่น", "en": "slice" },
+      "unitName": {
+        "th": "แว่น",
+        "en": "slice"
+      },
       "unitGrams": 20,
       "defaultUnits": 2,
       "minUnits": 0,
       "maxUnits": 4,
       "unitMode": "count",
       "thickness": 0.1,
-      "per100g": { "kcal": 18, "protein": 0.88, "carbs": 3.89, "fat": 0.2, "sugar": 2.63, "fiber": 1.2, "sodiumMg": 5 },
+      "per100g": {
+        "kcal": 18,
+        "protein": 0.88,
+        "carbs": 3.89,
+        "fat": 0.2,
+        "sugar": 2.63,
+        "fiber": 1.2,
+        "sodiumMg": 5
+      },
       "source": {
         "database": "USDA FoodData Central (SR Legacy)",
         "fdcId": 170457,
@@ -135,16 +222,30 @@
     },
     {
       "id": "lettuce",
-      "name": { "th": "ผักกาดแก้ว", "en": "Iceberg lettuce" },
+      "name": {
+        "th": "ผักกาดแก้ว",
+        "en": "Iceberg lettuce"
+      },
       "part": "Lettuce",
-      "unitName": { "th": "ใบ", "en": "leaf" },
+      "unitName": {
+        "th": "ใบ",
+        "en": "leaf"
+      },
       "unitGrams": 10,
       "defaultUnits": 2,
       "minUnits": 0,
       "maxUnits": 4,
       "unitMode": "stack",
       "thickness": 0.07,
-      "per100g": { "kcal": 14, "protein": 0.9, "carbs": 2.97, "fat": 0.14, "sugar": 1.97, "fiber": 1.2, "sodiumMg": 10 },
+      "per100g": {
+        "kcal": 14,
+        "protein": 0.9,
+        "carbs": 2.97,
+        "fat": 0.14,
+        "sugar": 1.97,
+        "fiber": 1.2,
+        "sodiumMg": 10
+      },
       "source": {
         "database": "USDA FoodData Central (SR Legacy)",
         "fdcId": 169248,
@@ -155,16 +256,30 @@
     },
     {
       "id": "bunTop",
-      "name": { "th": "ขนมปังบน (โรยงา)", "en": "Top bun (sesame)" },
+      "name": {
+        "th": "ขนมปังบน (โรยงา)",
+        "en": "Top bun (sesame)"
+      },
       "part": "BunTop",
-      "unitName": { "th": "ชิ้น", "en": "piece" },
+      "unitName": {
+        "th": "ชิ้น",
+        "en": "piece"
+      },
       "unitGrams": 22,
       "defaultUnits": 1,
       "minUnits": 0,
       "maxUnits": 1,
       "unitMode": "stack",
       "thickness": 0.75,
-      "per100g": { "kcal": 279, "protein": 9.77, "carbs": 50.12, "fat": 3.91, "sugar": 7.28, "fiber": 1.8, "sodiumMg": 494 },
+      "per100g": {
+        "kcal": 279,
+        "protein": 9.77,
+        "carbs": 50.12,
+        "fat": 3.91,
+        "sugar": 7.28,
+        "fiber": 1.8,
+        "sodiumMg": 494
+      },
       "source": {
         "database": "USDA FoodData Central (SR Legacy)",
         "fdcId": 172796,

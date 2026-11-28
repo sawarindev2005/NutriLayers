@@ -3,6 +3,8 @@ import { formatNumber, localize } from '../../lib/i18n';
 import { useT } from '../../lib/hooks';
 import { useAppStore, useCurrentFood } from '../../store/useAppStore';
 import { QuantityStepper } from './QuantityStepper';
+import { ArrowCounterClockwise } from '@phosphor-icons/react';
+import { UnverifiedMark } from './UnverifiedMark';
 
 /**
  * Ingredient list (top layer first, like looking at the food from above).
@@ -33,9 +35,9 @@ export function PartList() {
           type="button"
           onClick={resetUnits}
           disabled={!changed}
-          className="rounded-full px-2 py-1 text-xs font-semibold text-ink underline-offset-2 hover:underline disabled:invisible"
+          className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs font-semibold text-ink underline-offset-2 hover:underline disabled:invisible"
         >
-          ↺ {t('reset')}
+          <ArrowCounterClockwise size={14} weight="bold" aria-hidden="true" /> {t('reset')}
         </button>
       </div>
       <p className="mb-2 text-xs text-ink-soft">{t('layersHint')}</p>
@@ -65,11 +67,7 @@ export function PartList() {
               >
                 <span className="line-clamp-2 w-full font-medium leading-snug text-ink">
                   {localize(ing.name, lang)}
-                  {!ing.verified && (
-                    <span className="ml-1 text-xs" title={t('unverifiedHint')} aria-label={t('unverified')}>
-                      ⚠
-                    </span>
-                  )}
+                  {!ing.verified && <UnverifiedMark />}
                 </span>
                 <span className="tabular text-xs text-ink-soft">
                   {removed ? t('removed') : `${formatNumber(kcal, lang, 0)} kcal`}

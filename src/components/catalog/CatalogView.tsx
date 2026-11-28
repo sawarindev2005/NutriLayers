@@ -78,7 +78,6 @@ export function CatalogView({ webgl }: { webgl: boolean }) {
       <section id="catalog-panel" role="tabpanel" aria-labelledby={`cat-tab-${category.id}`}>
         <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl bg-paper/80 p-3 shadow-sm">
           <p className="min-w-0 flex-1 basis-64 text-sm text-ink">
-            <span aria-hidden="true">{category.emoji} </span>
             {localize(category.description, lang)}
           </p>
           <label className="flex items-center gap-2 text-sm text-ink">

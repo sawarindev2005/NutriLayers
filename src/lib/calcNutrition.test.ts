@@ -71,7 +71,7 @@ describe('calcFoodTotal', () => {
   const food: Food = {
     id: 'f',
     order: 1,
-    emoji: '',
+    icon: 'ForkKnife',
     name: { th: 'f', en: 'f' },
     description: { th: '', en: '' },
     explodeGap: 0.4,

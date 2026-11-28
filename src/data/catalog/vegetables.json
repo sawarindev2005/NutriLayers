@@ -2,7 +2,7 @@
   "id": "vegetables",
   "order": 4,
   "macro": "fiber",
-  "emoji": "🥦",
+  "icon": "Leaf",
   "name": {
     "th": "ผักและใยอาหาร",
     "en": "Vegetables & fiber"
@@ -18,7 +18,7 @@
         "th": "บรอกโคลี (ต้ม)",
         "en": "Broccoli (boiled)"
       },
-      "emoji": "🥦",
+      "icon": "Tree",
       "model": "Broccoli",
       "serving": {
         "name": {
@@ -50,7 +50,7 @@
         "th": "คะน้า (สุก)",
         "en": "Chinese kale / gai lan (cooked)"
       },
-      "emoji": "🥬",
+      "icon": "Leaf",
       "model": "ChineseKale",
       "serving": {
         "name": {
@@ -83,7 +83,7 @@
         "th": "ผักบุ้ง (ต้ม)",
         "en": "Water spinach / morning glory (boiled)"
       },
-      "emoji": "🌿",
+      "icon": "Plant",
       "model": "MorningGlory",
       "serving": {
         "name": {
@@ -118,7 +118,7 @@
         "th": "แครอท",
         "en": "Carrot (raw)"
       },
-      "emoji": "🥕",
+      "icon": "Carrot",
       "model": "Carrot",
       "serving": {
         "name": {
@@ -150,7 +150,7 @@
         "th": "ถั่วฝักยาว (ต้ม)",
         "en": "Yardlong beans (boiled)"
       },
-      "emoji": "🫛",
+      "icon": "Pepper",
       "model": "LongBeans",
       "serving": {
         "name": {
@@ -186,7 +186,7 @@
         "th": "กะหล่ำปลี",
         "en": "Cabbage (raw)"
       },
-      "emoji": "🥬",
+      "icon": "Leaf",
       "model": "Cabbage",
       "serving": {
         "name": {
@@ -218,7 +218,7 @@
         "th": "ฟักทอง (ต้ม)",
         "en": "Pumpkin (boiled)"
       },
-      "emoji": "🎃",
+      "icon": "Orange",
       "model": "Pumpkin",
       "serving": {
         "name": {
@@ -250,7 +250,7 @@
         "th": "ผักโขม (ต้ม)",
         "en": "Spinach (boiled)"
       },
-      "emoji": "🥬",
+      "icon": "Leaf",
       "model": "Spinach",
       "serving": {
         "name": {

@@ -5,6 +5,7 @@ import { useAppStore, useCurrentFood } from '../../store/useAppStore';
 import { AnimatedNumber } from './AnimatedNumber';
 import { MacroDonut } from './MacroDonut';
 import { NutrientList } from './NutrientList';
+import { WarningCircle, X } from '@phosphor-icons/react';
 
 /** Nutrition facts of the selected ingredient (or a hint when nothing is selected). */
 export function NutritionPanel() {
@@ -47,9 +48,7 @@ export function NutritionPanel() {
           className="grid size-9 place-items-center rounded-full text-ink-soft hover:bg-mist"
           aria-label={t('close')}
         >
-          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-            <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-          </svg>
+          <X size={16} weight="bold" aria-hidden="true" />
         </button>
       </header>
 
@@ -92,7 +91,7 @@ export function NutritionPanel() {
             className="mt-1 inline-flex items-center gap-1 rounded-full bg-alert/10 px-2 py-0.5 font-semibold text-alert"
             title={t('unverifiedHint')}
           >
-            ⚠ {t('unverified')} — {t('unverifiedHint')}
+            <WarningCircle size={14} weight="fill" aria-hidden="true" /> {t('unverified')} — {t('unverifiedHint')}
           </span>
         )}
       </footer>

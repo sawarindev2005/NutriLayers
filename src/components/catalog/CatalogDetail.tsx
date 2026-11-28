@@ -9,6 +9,8 @@ import { DailyValueBars } from '../ui/DailyValueBars';
 import { MacroDonut } from '../ui/MacroDonut';
 import { MacroIcon } from '../ui/MacroIcon';
 import { NutrientList } from '../ui/NutrientList';
+import { FoodIcon } from '../../lib/icons';
+import { X } from '@phosphor-icons/react';
 
 // three.js code is loaded only when a detail is opened
 const CatalogModelCanvas = lazy(() => import('./CatalogModelCanvas'));
@@ -65,8 +67,8 @@ export function CatalogDetail({ webgl }: { webgl: boolean }) {
         className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-t-3xl bg-paper shadow-2xl sm:rounded-3xl"
       >
         <header className="flex items-start gap-3 border-b border-line p-4">
-          <span className="text-3xl" aria-hidden="true">
-            {item.emoji}
+          <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-mist text-ink">
+            <FoodIcon name={item.icon} size={28} />
           </span>
           <div className="min-w-0 flex-1">
             <h2 id="catalog-detail-title" className="text-xl font-bold leading-tight text-ink">
@@ -78,9 +80,7 @@ export function CatalogDetail({ webgl }: { webgl: boolean }) {
             </p>
           </div>
           <button ref={closeRef} type="button" onClick={() => close(null)} aria-label={t('close')} className="grid size-11 place-items-center rounded-full text-ink-soft hover:bg-mist">
-            <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-            </svg>
+            <X size={18} weight="bold" aria-hidden="true" />
           </button>
         </header>
 
@@ -92,8 +92,8 @@ export function CatalogDetail({ webgl }: { webgl: boolean }) {
                 <CatalogModelCanvas model={item.model} label={`3D: ${name}`} />
               </Suspense>
             ) : (
-              <div className="grid h-full place-items-center text-7xl" aria-hidden="true">
-                {item.emoji}
+              <div className="grid h-full place-items-center text-ink-soft">
+                <FoodIcon name={item.icon} size={96} weight="thin" />
               </div>
             )}
           </div>

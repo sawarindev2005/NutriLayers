@@ -1,7 +1,8 @@
 import { useT } from '../../lib/hooks';
 import { useAppStore } from '../../store/useAppStore';
+import { CookingPot } from '@phosphor-icons/react';
 
-/** 🍳 button: show / hide the 3D chef's kitchen behind the food (remembered between visits). */
+/** Kitchen button: show / hide the 3D chef's kitchen behind the food (remembered between visits). */
 export function SceneToggle() {
   const t = useT();
   const kitchen = useAppStore((s) => s.kitchen);
@@ -16,7 +17,7 @@ export function SceneToggle() {
         kitchen ? 'bg-ink text-paper' : 'bg-paper/85 text-ink-soft hover:text-ink'
       }`}
     >
-      <span aria-hidden="true">👨‍🍳</span>
+      <CookingPot size={18} weight="duotone" aria-hidden="true" />
       <span className="hidden sm:inline">{t('kitchenScene')}</span>
       <span className="sr-only sm:hidden">{t('kitchenScene')}</span>
     </button>

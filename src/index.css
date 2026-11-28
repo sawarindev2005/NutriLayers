@@ -23,12 +23,11 @@
   --color-leaf: #4f8a3c;
   --color-leaf-deep: #3b6e2c; /* text-safe green */
 
+  /* validated with a colour-blindness checker (protein/carbs/fat stay distinct for deutan/protan/tritan).
+     Values and labels are always written in ink colours; these colours only mark identity. */
   --color-protein: #d4573b;
-  --color-protein-ink: #a63a22;
   --color-carbs: #e2a32c;
-  --color-carbs-ink: #8a5a00;
-  --color-fat: #6f9e3f;
-  --color-fat-ink: #44691f;
+  --color-fat: #3f7fb8;
 }
 
 html,

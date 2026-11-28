@@ -20,7 +20,7 @@ const TARGETS = {
   idle: { glow: 0, opacity: 1 },
   hovered: { glow: 0.12, opacity: 1 },
   selected: { glow: 0.28, opacity: 1 },
-  dimmed: { glow: 0, opacity: 0.28 },
+  dimmed: { glow: 0, opacity: 0.45 },
 } as const;
 
 /**

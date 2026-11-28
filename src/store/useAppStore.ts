@@ -25,6 +25,8 @@ interface AppState {
   toggleExploded: () => void;
   setExploded: (exploded: boolean) => void;
   select: (ingredientId: string | null) => void;
+  /** click the same part again = unselect */
+  toggleSelect: (ingredientId: string) => void;
   setHovered: (ingredientId: string | null) => void;
   setLang: (lang: Lang) => void;
 }
@@ -58,7 +60,8 @@ export const useAppStore = create<AppState>()(
       resetUnits: () => set({ units: defaultUnits(getFood(get().foodId)) }),
       toggleExploded: () => set((s) => ({ exploded: !s.exploded })),
       setExploded: (exploded) => set({ exploded }),
-      select: (ingredientId) => set((s) => ({ selectedId: s.selectedId === ingredientId ? null : ingredientId })),
+      select: (ingredientId) => set({ selectedId: ingredientId }),
+      toggleSelect: (ingredientId) => set((s) => ({ selectedId: s.selectedId === ingredientId ? null : ingredientId })),
       setHovered: (hoveredId) => set({ hoveredId }),
       setLang: (lang) => set({ lang }),
     }),

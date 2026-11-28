@@ -7,7 +7,7 @@ export function Disclaimer({ className = '' }: { className?: string }) {
     <footer className={`text-[11px] leading-snug text-ink-soft ${className}`}>
       <p>⚠ {t('disclaimer')}</p>
       <p>
-        <a href="https://fdc.nal.usda.gov/" target="_blank" rel="noreferrer" className="underline hover:text-orange-deep">
+        <a href="https://fdc.nal.usda.gov/" target="_blank" rel="noreferrer" className="underline hover:text-ink">
           {t('dataFrom')}
         </a>
         {' · '}

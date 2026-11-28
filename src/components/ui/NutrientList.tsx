@@ -42,7 +42,7 @@ export function NutrientList({ nutrients, missing = [] }: { nutrients: Nutrients
             ['sodiumMg', 'mg', 0],
           ] as const
         ).map(([key, unit, decimals]) => (
-          <div key={key} className="rounded-lg bg-cream-deep/60 px-2.5 py-1.5">
+          <div key={key} className="rounded-lg bg-mist/60 px-2.5 py-1.5">
             <dt className="text-xs text-ink-soft">{t(key)}</dt>
             <dd className="font-semibold text-ink">
               {value(key, decimals)}

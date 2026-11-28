@@ -13,7 +13,7 @@ export function SceneToggle() {
       aria-pressed={kitchen}
       title={t('kitchenScene')}
       className={`pointer-events-auto flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-bold shadow-lg backdrop-blur transition ${
-        kitchen ? 'bg-ink text-cream' : 'bg-paper/85 text-ink-soft hover:text-ink'
+        kitchen ? 'bg-ink text-paper' : 'bg-paper/85 text-ink-soft hover:text-ink'
       }`}
     >
       <span aria-hidden="true">👨‍🍳</span>

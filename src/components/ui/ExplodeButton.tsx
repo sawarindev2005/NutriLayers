@@ -13,7 +13,7 @@ export function ExplodeButton() {
       onClick={toggleExploded}
       aria-pressed={exploded}
       aria-keyshortcuts="E"
-      className="pointer-events-auto inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-6 py-3 text-base font-semibold text-cream shadow-[0_8px_24px_-8px_rgba(46,36,25,0.6)] transition hover:bg-orange-deep active:scale-95"
+      className="pointer-events-auto inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-6 py-3 text-base font-semibold text-paper shadow-[0_8px_24px_-8px_rgba(31,35,38,0.55)] transition hover:bg-ink/85 active:scale-95"
     >
       <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" className="transition-transform duration-500">
         {exploded ? (

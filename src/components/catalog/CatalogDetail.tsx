@@ -53,7 +53,7 @@ export function CatalogDetail({ webgl }: { webgl: boolean }) {
 
   const step = (d: number) => setServings((s) => Math.min(10, Math.max(0.5, s + d)));
   const btn =
-    'grid size-11 place-items-center rounded-full border border-line bg-paper text-lg font-bold text-ink hover:border-orange hover:text-orange-deep disabled:opacity-35';
+    'grid size-11 place-items-center rounded-full border border-line bg-paper text-lg font-bold text-ink hover:border-ink/40 hover:text-ink disabled:opacity-35';
 
   return (
     <div className="fixed inset-0 z-40 flex items-end justify-center bg-ink/40 backdrop-blur-sm sm:items-center sm:p-4" onClick={() => close(null)}>
@@ -73,11 +73,11 @@ export function CatalogDetail({ webgl }: { webgl: boolean }) {
               {name}
             </h2>
             <p className="text-sm text-ink-soft">{localize(item.name, lang === 'th' ? 'en' : 'th')}</p>
-            <p className="mt-1 inline-flex items-center gap-1 rounded-full bg-cream-deep px-2 py-0.5 text-xs font-semibold text-ink">
+            <p className="mt-1 inline-flex items-center gap-1 rounded-full bg-mist px-2 py-0.5 text-xs font-semibold text-ink">
               <MacroIcon macro={category.macro} size={12} /> {localize(category.name, lang)}
             </p>
           </div>
-          <button ref={closeRef} type="button" onClick={() => close(null)} aria-label={t('close')} className="grid size-11 place-items-center rounded-full text-ink-soft hover:bg-cream-deep">
+          <button ref={closeRef} type="button" onClick={() => close(null)} aria-label={t('close')} className="grid size-11 place-items-center rounded-full text-ink-soft hover:bg-mist">
             <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true">
               <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
             </svg>
@@ -86,7 +86,7 @@ export function CatalogDetail({ webgl }: { webgl: boolean }) {
 
         <div className="grid min-h-0 flex-1 overflow-y-auto md:grid-cols-[1fr_1.1fr]">
           {/* 3D model */}
-          <div className="relative h-64 bg-[radial-gradient(ellipse_at_50%_40%,#fffaf1_0%,#f3e6cf_100%)] md:h-auto md:min-h-[26rem]">
+          <div className="relative h-64 bg-app md:h-auto md:min-h-[26rem]">
             {webgl ? (
               <Suspense fallback={<p className="grid h-full place-items-center text-sm text-ink-soft">{t('loading3d')}</p>}>
                 <CatalogModelCanvas model={item.model} label={`3D: ${name}`} />
@@ -100,7 +100,7 @@ export function CatalogDetail({ webgl }: { webgl: boolean }) {
 
           {/* nutrition */}
           <div className="space-y-4 p-4">
-            <div className="flex items-center justify-between gap-3 rounded-2xl bg-orange/10 px-4 py-3">
+            <div className="flex items-center justify-between gap-3 rounded-2xl bg-mist px-4 py-3">
               <div>
                 <div className="text-xs text-ink-soft">{t('energy')}</div>
                 <div className="text-3xl font-bold text-ink">
@@ -132,7 +132,7 @@ export function CatalogDetail({ webgl }: { webgl: boolean }) {
 
             <footer className="border-t border-line pt-2 text-xs text-ink-soft">
               <span className="font-semibold">{t('source')}:</span>{' '}
-              <a href={item.source.url} target="_blank" rel="noreferrer" className="underline hover:text-orange-deep">
+              <a href={item.source.url} target="_blank" rel="noreferrer" className="underline hover:text-ink">
                 {item.source.database} #{item.source.fdcId}
               </a>{' '}
               — “{item.source.description}”

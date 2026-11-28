@@ -56,7 +56,7 @@ export function MobileSheet() {
   return (
     <section
       aria-label={t('nutrition')}
-      className="absolute inset-x-0 bottom-0 z-20 flex flex-col rounded-t-3xl bg-paper shadow-[0_-12px_32px_-12px_rgba(46,36,25,0.35)] transition-[height] duration-300 ease-out"
+      className="absolute inset-x-0 bottom-0 z-20 flex flex-col rounded-t-3xl bg-paper shadow-[0_-12px_32px_-12px_rgba(31,35,38,0.25)] transition-[height] duration-300 ease-out"
       style={{ height: open ? SHEET_OPEN : SHEET_PEEK }}
     >
       {/* the explode button rides on top of the sheet */}
@@ -86,7 +86,7 @@ export function MobileSheet() {
             aria-controls="sheet-panel"
             onClick={() => pickTab(x.id)}
             className={`min-h-11 flex-1 truncate rounded-full px-2 text-sm font-semibold transition ${
-              tab === x.id ? 'bg-ink text-cream' : 'bg-cream-deep/70 text-ink'
+              tab === x.id ? 'bg-ink text-paper' : 'bg-mist/70 text-ink'
             }`}
           >
             {x.label}

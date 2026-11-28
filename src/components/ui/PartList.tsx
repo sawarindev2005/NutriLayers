@@ -33,7 +33,7 @@ export function PartList() {
           type="button"
           onClick={resetUnits}
           disabled={!changed}
-          className="rounded-full px-2 py-1 text-xs font-semibold text-orange-deep underline-offset-2 hover:underline disabled:invisible"
+          className="rounded-full px-2 py-1 text-xs font-semibold text-ink underline-offset-2 hover:underline disabled:invisible"
         >
           ↺ {t('reset')}
         </button>
@@ -49,7 +49,7 @@ export function PartList() {
             <li
               key={ing.id}
               className={`flex items-center gap-1 rounded-2xl p-1 transition ${
-                selected ? 'bg-ink/[0.06] ring-2 ring-ink' : hoveredId === ing.id ? 'bg-cream-deep' : ''
+                selected ? 'bg-ink/[0.06] ring-2 ring-ink' : hoveredId === ing.id ? 'bg-mist' : ''
               }`}
             >
               <button
@@ -61,7 +61,7 @@ export function PartList() {
                 onMouseLeave={() => setHovered(null)}
                 onFocus={() => setHovered(ing.id)}
                 onBlur={() => setHovered(null)}
-                className="flex min-h-11 min-w-0 flex-1 flex-col items-start justify-center rounded-xl px-2.5 py-1 text-left hover:bg-cream-deep disabled:cursor-not-allowed disabled:opacity-60"
+                className="flex min-h-11 min-w-0 flex-1 flex-col items-start justify-center rounded-xl px-2.5 py-1 text-left hover:bg-mist disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <span className="line-clamp-2 w-full font-medium leading-snug text-ink">
                   {localize(ing.name, lang)}

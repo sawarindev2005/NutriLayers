@@ -53,7 +53,7 @@ export default function App() {
     <header className="pointer-events-none absolute inset-x-0 top-0 z-30 flex flex-wrap items-start gap-x-4 gap-y-2 p-3 lg:flex-nowrap lg:p-4">
       <div className="mr-auto shrink-0 rounded-2xl bg-paper/80 px-3 py-1.5 shadow-sm backdrop-blur lg:mr-0">
         <h1 className="text-xl font-bold text-ink lg:text-2xl">
-          Nutri<span className="text-orange-deep">Layers</span>
+          Nutri<span className="text-ink">Layers</span>
         </h1>
         <p className="text-xs text-ink-soft lg:text-sm">{t('appTagline')}</p>
       </div>
@@ -68,12 +68,10 @@ export default function App() {
     </header>
   );
 
-  const background = 'bg-[radial-gradient(ellipse_at_50%_35%,#fffaf1_0%,#f8ead3_55%,#efd9b8_100%)]';
-
   // ---- Nutrient-group catalog page (works with or without WebGL) ----
   if (view === 'catalog') {
     return (
-      <div className={`relative h-full w-full overflow-y-auto ${background}`}>
+      <div className={`relative h-full w-full overflow-y-auto bg-app`}>
         {header}
         <main>
           <CatalogView webgl={webgl} />
@@ -86,7 +84,7 @@ export default function App() {
   // ---- No WebGL: same header, nutrition as a table ----
   if (!webgl) {
     return (
-      <div className={`relative min-h-full w-full overflow-y-auto ${background}`}>
+      <div className={`relative min-h-full w-full overflow-y-auto bg-app`}>
         {header}
         <main>
           <WebGLFallback />
@@ -97,7 +95,7 @@ export default function App() {
   }
 
   return (
-    <div className={`relative h-full w-full overflow-hidden ${background}`}>
+    <div className={`relative h-full w-full overflow-hidden bg-app`}>
       <SelectionAnnouncer />
       {header}
 

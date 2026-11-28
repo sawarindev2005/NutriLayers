@@ -7,7 +7,7 @@ export function WebGLFallback() {
   const t = useT();
   return (
     <div className="mx-auto max-w-5xl space-y-4 px-4 pb-10 pt-36 lg:pt-28">
-      <p role="alert" className="rounded-2xl border border-orange/40 bg-orange/10 px-4 py-3 text-ink">
+      <p role="alert" className="rounded-2xl border border-alert/30 bg-alert/5 px-4 py-3 text-ink">
         {t('noWebgl')}
       </p>
       <NutritionTable />

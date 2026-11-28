@@ -27,10 +27,10 @@ export function CatalogCard({ item, basis, highlight }: { item: CatalogItem; bas
     <button
       type="button"
       onClick={() => open(item.id)}
-      className="group flex h-full w-full flex-col rounded-2xl border border-line bg-paper p-3 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-orange hover:shadow-md"
+      className="group flex h-full w-full flex-col rounded-2xl border border-line bg-paper p-3 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-ink/40 hover:shadow-md"
     >
       <div className="flex items-start gap-3">
-        <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-cream-deep text-2xl" aria-hidden="true">
+        <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-mist text-2xl" aria-hidden="true">
           {item.emoji}
         </span>
         <span className="min-w-0 flex-1">
@@ -53,7 +53,7 @@ export function CatalogCard({ item, basis, highlight }: { item: CatalogItem; bas
       </p>
 
       {/* energy split bar with 2px gaps between segments */}
-      <div className="mt-2 flex h-2.5 gap-0.5 overflow-hidden rounded-full bg-cream-deep" aria-hidden="true">
+      <div className="mt-2 flex h-2.5 gap-0.5 overflow-hidden rounded-full bg-mist" aria-hidden="true">
         {MACROS.map((m) => (split[m.key] > 0 ? <span key={m.key} className={m.bgClass} style={{ width: `${split[m.key]}%` }} /> : null))}
       </div>
       <dl className="mt-2 grid grid-cols-4 gap-1 text-center text-xs">

@@ -62,7 +62,7 @@ export function NutritionTable() {
           })}
         </tbody>
         <tfoot>
-          <tr className="bg-cream-deep/60 font-bold text-ink">
+          <tr className="bg-mist/60 font-bold text-ink">
             <th scope="row" className="px-4 py-2 text-left">{t('totalTitle')}</th>
             <td className="tabular px-2 py-2 text-center">
               {formatNumber(total.grams, lang, 0)} {t('grams')}

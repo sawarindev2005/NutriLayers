@@ -29,7 +29,7 @@ export function LanguageSwitch() {
           aria-label={o.full}
           onClick={() => setLang(o.lang)}
           className={`min-h-11 min-w-11 rounded-full px-3 text-sm font-bold transition ${
-            lang === o.lang ? 'bg-ink text-cream' : 'text-ink-soft hover:text-ink'
+            lang === o.lang ? 'bg-ink text-paper' : 'text-ink-soft hover:text-ink'
           }`}
         >
           {o.label}

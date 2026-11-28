@@ -64,12 +64,12 @@ export function CatalogView({ webgl }: { webgl: boolean }) {
                 setSortOverride(null);
               }}
               className={`flex min-h-11 shrink-0 items-center gap-2 rounded-full px-4 text-sm font-semibold transition ${
-                active ? 'bg-ink text-cream shadow' : 'bg-paper text-ink shadow-sm hover:bg-cream-deep'
+                active ? 'bg-ink text-paper shadow' : 'bg-paper text-ink shadow-sm hover:bg-mist'
               }`}
             >
               <MacroIcon macro={c.macro} size={16} />
               {localize(c.name, lang)}
-              <span className={`text-xs ${active ? 'text-cream/70' : 'text-ink-soft'}`}>{c.items.length}</span>
+              <span className={`text-xs ${active ? 'text-paper/70' : 'text-ink-soft'}`}>{c.items.length}</span>
             </button>
           );
         })}
@@ -95,14 +95,14 @@ export function CatalogView({ webgl }: { webgl: boolean }) {
               ))}
             </select>
           </label>
-          <div role="group" aria-label={t('basis')} className="flex rounded-full bg-cream-deep p-1">
+          <div role="group" aria-label={t('basis')} className="flex rounded-full bg-mist p-1">
             {(['per100g', 'perServing'] as const).map((b) => (
               <button
                 key={b}
                 type="button"
                 aria-pressed={basis === b}
                 onClick={() => setBasis(b)}
-                className={`min-h-9 rounded-full px-3 text-xs font-semibold ${basis === b ? 'bg-ink text-cream' : 'text-ink'}`}
+                className={`min-h-9 rounded-full px-3 text-xs font-semibold ${basis === b ? 'bg-ink text-paper' : 'text-ink'}`}
               >
                 {t(b)}
               </button>

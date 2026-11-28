@@ -44,7 +44,7 @@ export function NutritionPanel() {
         <button
           type="button"
           onClick={() => select(null)}
-          className="grid size-9 place-items-center rounded-full text-ink-soft hover:bg-cream-deep"
+          className="grid size-9 place-items-center rounded-full text-ink-soft hover:bg-mist"
           aria-label={t('close')}
         >
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
@@ -53,7 +53,7 @@ export function NutritionPanel() {
         </button>
       </header>
 
-      <div className="flex items-end justify-between rounded-2xl bg-orange/10 px-4 py-3">
+      <div className="flex items-end justify-between rounded-2xl bg-mist px-4 py-3">
         <div>
           <div className="text-xs text-ink-soft">{t('energy')}</div>
           <div className="text-3xl font-bold text-ink">
@@ -78,7 +78,7 @@ export function NutritionPanel() {
       <footer className="border-t border-line pt-2 text-xs text-ink-soft">
         <span className="font-semibold">{t('source')}:</span>{' '}
         {ingredient.source.url ? (
-          <a href={ingredient.source.url} target="_blank" rel="noreferrer" className="underline hover:text-orange-deep">
+          <a href={ingredient.source.url} target="_blank" rel="noreferrer" className="underline hover:text-ink">
             {ingredient.source.database}
             {ingredient.source.fdcId ? ` #${ingredient.source.fdcId}` : ''}
           </a>
@@ -89,7 +89,7 @@ export function NutritionPanel() {
         {ingredient.source.note && <span className="block">{ingredient.source.note}</span>}
         {!ingredient.verified && (
           <span
-            className="mt-1 inline-flex items-center gap-1 rounded-full bg-carbs/25 px-2 py-0.5 font-semibold text-ink"
+            className="mt-1 inline-flex items-center gap-1 rounded-full bg-alert/10 px-2 py-0.5 font-semibold text-alert"
             title={t('unverifiedHint')}
           >
             ⚠ {t('unverified')} — {t('unverifiedHint')}

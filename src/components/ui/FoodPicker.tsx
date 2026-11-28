@@ -28,7 +28,7 @@ export function FoodPicker() {
                 aria-current={active ? 'true' : undefined}
                 title={name}
                 className={`flex min-h-11 items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold transition ${
-                  active ? 'bg-orange-deep text-paper shadow' : 'text-ink hover:bg-cream-deep'
+                  active ? 'bg-ink text-paper shadow' : 'text-ink hover:bg-mist'
                 }`}
               >
                 <span aria-hidden="true" className="text-lg leading-none">

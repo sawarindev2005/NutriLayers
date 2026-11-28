@@ -13,7 +13,7 @@ export function QuantityStepper({ ingredient }: { ingredient: Ingredient }) {
   const unit = localize(ingredient.unitName, lang);
 
   const btn =
-    'grid size-11 place-items-center rounded-full border border-line bg-paper text-lg font-bold text-ink transition hover:border-orange hover:text-orange-deep active:scale-90 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-line disabled:hover:text-ink';
+    'grid size-11 place-items-center rounded-full border border-line bg-paper text-lg font-bold text-ink transition hover:border-ink/40 hover:text-ink active:scale-90 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-line disabled:hover:text-ink';
 
   return (
     <div className="flex items-center gap-1.5" role="group" aria-label={`${t('quantity')}: ${name}`}>

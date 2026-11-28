@@ -44,12 +44,12 @@ export function DailyValueBars({ nutrients, missing = [] }: { nutrients: Nutrien
                   {' / '}
                   {formatNumber(DAILY_VALUES[key], lang)} {UNITS[key]}
                 </span>
-                <span className={`tabular w-12 text-right font-semibold ${pct > 100 ? 'text-orange-deep' : 'text-ink'}`}>
+                <span className={`tabular w-12 text-right font-semibold ${pct > 100 ? 'text-alert' : 'text-ink'}`}>
                   {isMissing ? '–' : <><AnimatedNumber value={pct} />%</>}
                 </span>
               </div>
               <div
-                className="mt-1 h-2 overflow-hidden rounded-full bg-cream-deep"
+                className="mt-1 h-2 overflow-hidden rounded-full bg-mist"
                 role="progressbar"
                 aria-label={label}
                 aria-valuemin={0}
@@ -59,7 +59,7 @@ export function DailyValueBars({ nutrients, missing = [] }: { nutrients: Nutrien
               >
                 <div
                   className={`h-full rounded-full transition-[width] duration-500 ease-out ${
-                    macro ? macro.bgClass : pct > 100 ? 'bg-orange-deep' : 'bg-ink-soft'
+                    macro ? macro.bgClass : pct > 100 ? 'bg-alert' : 'bg-ink-soft'
                   }`}
                   style={{ width: `${Math.min(pct, 100)}%` }}
                 />

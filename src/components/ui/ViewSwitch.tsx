@@ -20,7 +20,7 @@ export function ViewSwitch() {
           onClick={() => setView(o.id)}
           title={o.label}
           className={`flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-semibold transition ${
-            view === o.id ? 'bg-orange-deep text-paper shadow' : 'text-ink hover:bg-cream-deep'
+            view === o.id ? 'bg-ink text-paper shadow' : 'text-ink hover:bg-mist'
           }`}
         >
           <span aria-hidden="true">{o.icon}</span>

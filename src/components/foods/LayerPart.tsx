@@ -101,7 +101,7 @@ export function LayerPart({ layer }: { layer: LayerLayout }) {
         {/* Html = a normal DOM element that follows a 3D position (used as the tooltip) */}
         {isHovered && !isSelected && (
           <Html position={[0, layer.height + 0.3, 0]} center zIndexRange={[20, 0]} style={{ pointerEvents: 'none' }}>
-            <div className="whitespace-nowrap rounded-full bg-ink/90 px-3 py-1 text-sm font-medium text-cream shadow-lg">
+            <div className="whitespace-nowrap rounded-full bg-ink/90 px-3 py-1 text-sm font-medium text-paper shadow-lg">
               {localize(ingredient.name, lang)}
             </div>
           </Html>

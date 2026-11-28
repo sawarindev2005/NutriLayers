@@ -40,7 +40,7 @@ export function MacroDonut({ nutrients, size = 132 }: { nutrients: Nutrients; si
     <div className="flex items-center gap-4">
       <svg width={size} height={size} viewBox="0 0 100 100" role="img" aria-label={label} className="shrink-0">
         <title>{label}</title>
-        <circle cx="50" cy="50" r={R} fill="none" stroke="var(--color-cream-deep)" strokeWidth={STROKE} />
+        <circle cx="50" cy="50" r={R} fill="none" stroke="var(--color-mist)" strokeWidth={STROKE} />
         {hasEnergy &&
           segments.map(
             (s) =>

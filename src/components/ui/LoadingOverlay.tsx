@@ -13,7 +13,7 @@ export function LoadingOverlay({ visible }: { visible: boolean }) {
     >
       {visible && (
         <div className="flex flex-col items-center gap-3 text-ink-soft">
-          <span className="size-10 animate-spin rounded-full border-4 border-line border-t-orange" aria-hidden="true" />
+          <span className="size-10 animate-spin rounded-full border-4 border-line border-t-ink" aria-hidden="true" />
           <span className="text-sm font-medium">{t('loading3d')}</span>
         </div>
       )}

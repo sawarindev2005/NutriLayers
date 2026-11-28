@@ -1,0 +1,178 @@
+{
+  "id": "hamburger",
+  "order": 1,
+  "emoji": "🍔",
+  "name": { "th": "แฮมเบอร์เกอร์ชีส", "en": "Cheeseburger" },
+  "description": {
+    "th": "เบอร์เกอร์เนื้อ ชีสเชดดาร์ ผักสด และซอสมะเขือเทศ",
+    "en": "Beef burger with cheddar, fresh veggies and ketchup"
+  },
+  "explodeGap": 0.45,
+  "cameraDistance": 7,
+  "ingredients": [
+    {
+      "id": "bunBottom",
+      "name": { "th": "ขนมปังล่าง", "en": "Bottom bun" },
+      "part": "BunBottom",
+      "unitName": { "th": "ชิ้น", "en": "piece" },
+      "unitGrams": 26,
+      "defaultUnits": 1,
+      "minUnits": 0,
+      "maxUnits": 1,
+      "unitMode": "stack",
+      "thickness": 0.32,
+      "per100g": { "kcal": 279, "protein": 9.77, "carbs": 50.1, "fat": 3.91, "sugar": 7.28, "fiber": 1.8, "sodiumMg": 494 },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 172796,
+        "description": "Rolls, hamburger or hotdog, plain",
+        "url": "https://fdc.nal.usda.gov/food-details/172796/nutrients",
+        "note": "Half of a ~52 g bun"
+      },
+      "verified": true
+    },
+    {
+      "id": "ketchup",
+      "name": { "th": "ซอสมะเขือเทศ", "en": "Ketchup" },
+      "part": "Sauce",
+      "unitName": { "th": "ช้อนโต๊ะ", "en": "tbsp" },
+      "unitGrams": 17,
+      "defaultUnits": 1,
+      "minUnits": 0,
+      "maxUnits": 4,
+      "unitMode": "scale",
+      "thickness": 0.04,
+      "per100g": { "kcal": 101, "protein": 1.04, "carbs": 27.4, "fat": 0.1, "sugar": 21.3, "fiber": 0.3, "sodiumMg": 907 },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 168556,
+        "description": "Catsup",
+        "url": "https://fdc.nal.usda.gov/food-details/168556/nutrients"
+      },
+      "verified": true
+    },
+    {
+      "id": "patty",
+      "name": { "th": "เนื้อวัวบด (สุก)", "en": "Beef patty (cooked)" },
+      "part": "Patty",
+      "unitName": { "th": "ชิ้น", "en": "patty" },
+      "unitGrams": 85,
+      "defaultUnits": 1,
+      "minUnits": 0,
+      "maxUnits": 3,
+      "unitMode": "stack",
+      "thickness": 0.28,
+      "per100g": { "kcal": 270, "protein": 25.8, "carbs": 0, "fat": 17.8, "sugar": 0, "fiber": 0, "sodiumMg": 75 },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 171797,
+        "description": "Beef, ground, 80% lean meat / 20% fat, patty, cooked, broiled",
+        "url": "https://fdc.nal.usda.gov/food-details/171797/nutrients",
+        "note": "85 g cooked ≈ a 113 g (1/4 lb) raw patty"
+      },
+      "verified": true
+    },
+    {
+      "id": "cheese",
+      "name": { "th": "ชีสเชดดาร์", "en": "Cheddar cheese" },
+      "part": "CheeseSlice",
+      "unitName": { "th": "แผ่น", "en": "slice" },
+      "unitGrams": 21,
+      "defaultUnits": 1,
+      "minUnits": 0,
+      "maxUnits": 4,
+      "unitMode": "stack",
+      "thickness": 0.05,
+      "yOffset": -0.02,
+      "per100g": { "kcal": 410, "protein": 24.2, "carbs": 2.13, "fat": 33.8, "sugar": 0.27, "fiber": 0, "sodiumMg": 644 },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 170899,
+        "description": "Cheese, cheddar, sharp, sliced",
+        "url": "https://fdc.nal.usda.gov/food-details/170899/nutrients"
+      },
+      "verified": true
+    },
+    {
+      "id": "pickles",
+      "name": { "th": "แตงกวาดอง", "en": "Dill pickles" },
+      "part": "Pickles",
+      "unitName": { "th": "แว่น", "en": "slice" },
+      "unitGrams": 7,
+      "defaultUnits": 3,
+      "minUnits": 0,
+      "maxUnits": 6,
+      "unitMode": "count",
+      "thickness": 0.05,
+      "per100g": { "kcal": 12, "protein": 0.5, "carbs": 2.41, "fat": 0.3, "sugar": 1.07, "fiber": 1, "sodiumMg": 809 },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 168558,
+        "description": "Pickles, cucumber, dill or kosher dill",
+        "url": "https://fdc.nal.usda.gov/food-details/168558/nutrients"
+      },
+      "verified": true
+    },
+    {
+      "id": "tomato",
+      "name": { "th": "มะเขือเทศ", "en": "Tomato" },
+      "part": "TomatoSlices",
+      "unitName": { "th": "แว่น", "en": "slice" },
+      "unitGrams": 20,
+      "defaultUnits": 2,
+      "minUnits": 0,
+      "maxUnits": 4,
+      "unitMode": "count",
+      "thickness": 0.1,
+      "per100g": { "kcal": 18, "protein": 0.88, "carbs": 3.89, "fat": 0.2, "sugar": 2.63, "fiber": 1.2, "sodiumMg": 5 },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 170457,
+        "description": "Tomatoes, red, ripe, raw, year round average",
+        "url": "https://fdc.nal.usda.gov/food-details/170457/nutrients"
+      },
+      "verified": true
+    },
+    {
+      "id": "lettuce",
+      "name": { "th": "ผักกาดแก้ว", "en": "Iceberg lettuce" },
+      "part": "Lettuce",
+      "unitName": { "th": "ใบ", "en": "leaf" },
+      "unitGrams": 10,
+      "defaultUnits": 2,
+      "minUnits": 0,
+      "maxUnits": 4,
+      "unitMode": "stack",
+      "thickness": 0.07,
+      "per100g": { "kcal": 14, "protein": 0.9, "carbs": 2.97, "fat": 0.14, "sugar": 1.97, "fiber": 1.2, "sodiumMg": 10 },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 169248,
+        "description": "Lettuce, iceberg (includes crisphead types), raw",
+        "url": "https://fdc.nal.usda.gov/food-details/169248/nutrients"
+      },
+      "verified": true
+    },
+    {
+      "id": "bunTop",
+      "name": { "th": "ขนมปังบน (โรยงา)", "en": "Top bun (sesame)" },
+      "part": "BunTop",
+      "unitName": { "th": "ชิ้น", "en": "piece" },
+      "unitGrams": 26,
+      "defaultUnits": 1,
+      "minUnits": 0,
+      "maxUnits": 1,
+      "unitMode": "stack",
+      "thickness": 0.75,
+      "per100g": { "kcal": 279, "protein": 9.77, "carbs": 50.1, "fat": 3.91, "sugar": 7.28, "fiber": 1.8, "sodiumMg": 494 },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 172796,
+        "description": "Rolls, hamburger or hotdog, plain",
+        "url": "https://fdc.nal.usda.gov/food-details/172796/nutrients",
+        "note": "Half of a ~52 g bun; sesame seeds not counted separately"
+      },
+      "verified": true
+    }
+  ]
+}

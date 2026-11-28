@@ -1,32 +1,33 @@
+import { BookOpenText, CubeFocus } from '@phosphor-icons/react';
 import { useT } from '../../lib/hooks';
 import { useAppStore } from '../../store/useAppStore';
-import { BookOpenText, CubeFocus } from '@phosphor-icons/react';
 
-/** Switch between the 3D dish viewer and the nutrient-group catalog. */
+/** Segmented control in the top bar: 3D dishes ⇄ nutrient-group catalog. */
 export function ViewSwitch() {
   const t = useT();
   const view = useAppStore((s) => s.view);
   const setView = useAppStore((s) => s.setView);
   const options = [
-    { id: 'menu', Icon: CubeFocus, label: t('viewMenu') },
-    { id: 'catalog', Icon: BookOpenText, label: t('viewCatalog') },
+    { id: 'menu', Icon: CubeFocus, label: t('viewMenu'), short: t('viewMenuShort') },
+    { id: 'catalog', Icon: BookOpenText, label: t('viewCatalog'), short: t('viewCatalogShort') },
   ] as const;
+
   return (
-    <div role="group" aria-label={`${t('viewMenu')} / ${t('viewCatalog')}`} className="pointer-events-auto flex shrink-0 rounded-full bg-paper/85 p-1 shadow-lg backdrop-blur">
+    <div role="group" aria-label={`${t('viewMenu')} / ${t('viewCatalog')}`} className="flex shrink-0 rounded-xl bg-mist p-1">
       {options.map((o) => (
         <button
           key={o.id}
           type="button"
           aria-pressed={view === o.id}
+          aria-label={o.label}
           onClick={() => setView(o.id)}
-          title={o.label}
-          className={`flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-semibold transition ${
-            view === o.id ? 'bg-ink text-paper shadow' : 'text-ink hover:bg-mist'
+          className={`flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-sm font-semibold transition ${
+            view === o.id ? 'bg-paper text-ink shadow-sm' : 'text-ink-soft hover:text-ink'
           }`}
         >
-          <o.Icon size={18} weight="duotone" aria-hidden="true" />
-          <span className="hidden whitespace-nowrap md:inline">{o.label}</span>
-          <span className="sr-only md:hidden">{o.label}</span>
+          <o.Icon size={18} weight={view === o.id ? 'fill' : 'regular'} aria-hidden="true" />
+          <span className="hidden whitespace-nowrap lg:inline">{o.label}</span>
+          <span className="whitespace-nowrap lg:hidden">{o.short}</span>
         </button>
       ))}
     </div>

@@ -10,12 +10,10 @@ export function Disclaimer({ className = '' }: { className?: string }) {
         <Info size={14} weight="bold" className="mt-px shrink-0" aria-hidden="true" />
         <span>{t('disclaimer')}</span>
       </p>
-      <p>
+      <p className="pl-[18px]">
         <a href="https://fdc.nal.usda.gov/" target="_blank" rel="noreferrer" className="underline hover:text-ink">
           {t('dataFrom')}
         </a>
-        {' · '}
-        {t('shortcuts')}
       </p>
     </footer>
   );

@@ -41,7 +41,7 @@ export function CatalogView({ webgl }: { webgl: boolean }) {
   }, [category, sortKey, basis]);
 
   return (
-    <div className="mx-auto max-w-6xl px-3 pb-16 pt-32 sm:px-4 lg:pt-24">
+    <div className="mx-auto max-w-6xl px-3 pb-16 pt-20 sm:px-4">
       <header className="mb-4">
         <h2 className="text-2xl font-bold text-ink">{t('catalogTitle')}</h2>
         <p className="text-sm text-ink-soft">{t('catalogHint')}</p>

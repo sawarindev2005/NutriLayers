@@ -6,14 +6,11 @@ import { CanvasErrorBoundary } from './components/scene/CanvasErrorBoundary';
 import { WebGLFallback } from './components/scene/WebGLFallback';
 import { Disclaimer } from './components/ui/Disclaimer';
 import { ExplodeButton } from './components/ui/ExplodeButton';
-import { FoodPicker } from './components/ui/FoodPicker';
-import { LanguageSwitch } from './components/ui/LanguageSwitch';
 import { LoadingOverlay } from './components/ui/LoadingOverlay';
 import { MobileSheet, SHEET_OPEN, SHEET_PEEK } from './components/ui/MobileSheet';
 import { NutritionPanel } from './components/ui/NutritionPanel';
 import { PartList } from './components/ui/PartList';
-import { SceneToggle } from './components/ui/SceneToggle';
-import { ViewSwitch } from './components/ui/ViewSwitch';
+import { TopBar } from './components/ui/TopBar';
 import { CatalogView } from './components/catalog/CatalogView';
 import { useHashRoute } from './lib/useHashRoute';
 import { SelectionAnnouncer } from './components/ui/SelectionAnnouncer';
@@ -49,24 +46,7 @@ export default function App() {
   const view = useAppStore((s) => s.view);
   useHashRoute();
 
-  const header = (
-    <header className="pointer-events-none absolute inset-x-0 top-0 z-30 flex flex-wrap items-start gap-x-4 gap-y-2 p-3 lg:flex-nowrap lg:p-4">
-      <div className="mr-auto shrink-0 rounded-2xl bg-paper/80 px-3 py-1.5 shadow-sm backdrop-blur lg:mr-0">
-        <h1 className="text-xl font-bold text-ink lg:text-2xl">
-          Nutri<span className="text-ink">Layers</span>
-        </h1>
-        <p className="text-xs text-ink-soft lg:text-sm">{t('appTagline')}</p>
-      </div>
-      <div className="order-last flex w-full min-w-0 justify-center gap-2 lg:order-none lg:w-auto lg:flex-1">
-        <ViewSwitch />
-        {view === 'menu' && <FoodPicker />}
-      </div>
-      <div className="flex gap-2">
-        {webgl && view === 'menu' && <SceneToggle />}
-        <LanguageSwitch />
-      </div>
-    </header>
-  );
+  const header = <TopBar webgl={webgl} />;
 
   // ---- Nutrient-group catalog page (works with or without WebGL) ----
   if (view === 'catalog') {
@@ -116,13 +96,13 @@ export default function App() {
         <>
           <aside
             aria-label={t('layers')}
-            className="absolute bottom-24 left-4 top-24 z-10 w-[22rem] overflow-y-auto rounded-3xl bg-paper/85 p-3 shadow-xl backdrop-blur"
+            className="absolute bottom-24 left-4 top-[4.5rem] z-10 w-[22rem] overflow-y-auto rounded-3xl bg-paper/85 p-3 shadow-xl backdrop-blur"
           >
             <PartList />
           </aside>
           <aside
             aria-label={t('nutrition')}
-            className="absolute bottom-24 right-4 top-24 z-10 w-[22rem] space-y-4 overflow-y-auto rounded-3xl bg-paper/90 p-4 shadow-xl backdrop-blur"
+            className="absolute bottom-24 right-4 top-[4.5rem] z-10 w-[22rem] space-y-4 overflow-y-auto rounded-3xl bg-paper/90 p-4 shadow-xl backdrop-blur"
           >
             <NutritionPanel />
             <hr className="border-line" />

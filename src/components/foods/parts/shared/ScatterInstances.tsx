@@ -46,7 +46,6 @@ export function ScatterInstances({
     }
     mesh.instanceMatrix.needsUpdate = true;
     mesh.computeBoundingSphere(); // so mouse picking knows where the copies are
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [count, seed, ...deps]);
 
   if (count <= 0) return null;

@@ -33,7 +33,7 @@ export function NutritionPanel() {
   const otherLang = lang === 'th' ? 'en' : 'th';
 
   return (
-    <section aria-labelledby="nutrition-title" aria-live="polite" className="space-y-3">
+    <section aria-labelledby="nutrition-title" className="space-y-3">
       <header className="flex items-start gap-2">
         <div className="min-w-0 flex-1">
           <h2 id="nutrition-title" className="text-lg font-bold leading-tight text-ink">

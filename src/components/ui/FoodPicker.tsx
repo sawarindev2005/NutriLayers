@@ -11,8 +11,8 @@ export function FoodPicker() {
   const selectFood = useAppStore((s) => s.selectFood);
 
   return (
-    <nav aria-label={t('menu')} className="pointer-events-auto">
-      <ul className="flex gap-1.5 overflow-x-auto rounded-full bg-paper/85 p-1.5 shadow-lg backdrop-blur [scrollbar-width:none]">
+    <nav aria-label={t('menu')} className="pointer-events-auto max-w-full">
+      <ul className="flex max-w-full gap-1.5 overflow-x-auto rounded-full bg-paper/85 p-1.5 shadow-lg backdrop-blur [scrollbar-width:none]">
         {getFoods().map((food) => {
           const active = food.id === foodId;
           const name = localize(food.name, lang);
@@ -20,7 +20,11 @@ export function FoodPicker() {
             <li key={food.id} className="shrink-0">
               <button
                 type="button"
-                onClick={() => selectFood(food.id)}
+                onClick={(e) => {
+                  selectFood(food.id);
+                  // on narrow screens the row scrolls: bring the chosen menu into view
+                  e.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+                }}
                 aria-current={active ? 'true' : undefined}
                 title={name}
                 className={`flex min-h-11 items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold transition ${

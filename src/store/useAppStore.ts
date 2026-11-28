@@ -18,8 +18,11 @@ interface AppState {
   selectedId: string | null;
   hoveredId: string | null;
   lang: Lang;
+  /** mobile only: is the bottom sheet expanded? */
+  sheetOpen: boolean;
 
   selectFood: (foodId: string) => void;
+  setSheetOpen: (open: boolean) => void;
   setUnits: (ingredientId: string, units: number) => void;
   resetUnits: () => void;
   toggleExploded: () => void;
@@ -42,7 +45,9 @@ export const useAppStore = create<AppState>()(
       selectedId: null,
       hoveredId: null,
       lang: 'th',
+      sheetOpen: false,
 
+      setSheetOpen: (sheetOpen) => set({ sheetOpen }),
       selectFood: (foodId) => {
         if (foodId === get().foodId) return;
         set({ foodId, units: defaultUnits(getFood(foodId)), selectedId: null, hoveredId: null, exploded: false });

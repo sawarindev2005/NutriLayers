@@ -14,6 +14,7 @@ import { useAppStore, useCurrentFood, useFoodLayout } from '../../store/useAppSt
  */
 export function CameraRig() {
   const controls = useThree((s) => s.controls) as unknown as CameraControls | null;
+  const size = useThree((s) => s.size); // canvas size in pixels
   const food = useCurrentFood();
   const layout = useFoodLayout();
   const exploded = useAppStore((s) => s.exploded);
@@ -26,7 +27,7 @@ export function CameraRig() {
     const selected = layout.layers.find((l) => l.ingredient.id === selectedId);
 
     let targetY: number;
-    let distance: number;
+    let distance = food.cameraDistance;
     if (selected) {
       targetY = (exploded ? selected.explodedY : selected.assembledY) + selected.height / 2;
       // only a little closer ("lean in"), so the neighbouring layers stay in view
@@ -38,9 +39,13 @@ export function CameraRig() {
       targetY = layout.assembledHeight / 2;
       distance = food.cameraDistance;
     }
+    // tall, narrow screens (phones) see less sideways → step back so the food still fits
+    const aspect = size.width / Math.max(size.height, 1);
+    if (aspect < 1) distance *= 0.75 / Math.max(aspect, 0.45);
+
     controls.moveTo(0, targetY, 0, animate);
     controls.dollyTo(distance, animate);
-  }, [controls, layout, exploded, selectedId, food.cameraDistance, reducedMotion]);
+  }, [controls, layout, exploded, selectedId, food.cameraDistance, reducedMotion, size.width, size.height]);
 
   return null;
 }

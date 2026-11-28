@@ -25,7 +25,12 @@ export default function FoodCanvas({ onReady }: { onReady?: () => void }) {
       dpr={[1, 2]} // render at up to 2× pixel density (sharp on retina, capped for speed)
       camera={{ position: [4.2, 3.2, 5.2], fov: 35, near: 0.1, far: 100 }}
       gl={{ antialias: true, alpha: true }} // alpha: transparent → the CSS gradient shows behind
-      onCreated={() => onReady?.()}
+      onCreated={({ gl }) => {
+        // dev only: lets you type `__NUTRI_GL__.info.memory` in the browser console
+        // to check that geometries are freed after switching menus (no memory leak)
+        if (import.meta.env.DEV) (window as unknown as { __NUTRI_GL__: unknown }).__NUTRI_GL__ = gl;
+        onReady?.();
+      }}
       onPointerDown={(e) => (downAt.current = [e.clientX, e.clientY])}
       // clicking empty space (not a drag) clears the selection
       onPointerMissed={(e) => {

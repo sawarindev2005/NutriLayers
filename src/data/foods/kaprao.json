@@ -3,12 +3,12 @@
   "order": 3,
   "emoji": "🍳",
   "name": {
-    "th": "ข้าวกะเพราหมูสับไข่ดาว",
-    "en": "Thai holy basil pork with rice & fried egg"
+    "th": "ข้าวกะเพราไก่สับไข่ดาว",
+    "en": "Thai holy basil chicken with rice & fried egg"
   },
   "description": {
-    "th": "ข้าวสวย หมูสับผัดกะเพรา พริก น้ำปลา ซอสหอยนางรม น้ำมัน และไข่ดาว",
-    "en": "Jasmine rice, minced pork stir-fried with holy basil, chilli, fish sauce, oyster sauce, oil, topped with a fried egg"
+    "th": "ข้าวสวย ไก่สับผัดกะเพรา พริก น้ำปลา ซอสหอยนางรม น้ำมัน และไข่ดาว",
+    "en": "Jasmine rice, minced chicken stir-fried with holy basil, chilli, fish sauce, oyster sauce, oil, topped with a fried egg"
   },
   "base": {
     "part": "Plate",
@@ -161,12 +161,12 @@
       "verified": true
     },
     {
-      "id": "pork",
+      "id": "chicken",
       "name": {
-        "th": "หมูสับผัด",
-        "en": "Stir-fried minced pork"
+        "th": "ไก่สับผัด",
+        "en": "Stir-fried minced chicken"
       },
-      "part": "PorkMince",
+      "part": "MincedChicken",
       "unitName": {
         "th": "ส่วน",
         "en": "portion"
@@ -179,20 +179,20 @@
       "thickness": 0.35,
       "yOffset": -0.22,
       "per100g": {
-        "kcal": 297,
-        "protein": 25.69,
+        "kcal": 189,
+        "protein": 23.28,
         "carbs": 0,
-        "fat": 20.77,
+        "fat": 10.92,
         "sugar": 0,
         "fiber": 0,
-        "sodiumMg": 73
+        "sodiumMg": 75
       },
       "source": {
         "database": "USDA FoodData Central (SR Legacy)",
-        "fdcId": 167903,
-        "description": "Pork, fresh, ground, cooked",
-        "url": "https://fdc.nal.usda.gov/food-details/167903/nutrients",
-        "note": "Weight is cooked meat; 80 g per plate is an estimate"
+        "fdcId": 171117,
+        "description": "Chicken, ground, crumbles, cooked, pan-browned",
+        "url": "https://fdc.nal.usda.gov/food-details/171117/nutrients",
+        "note": "Weight is cooked meat; 80 g per plate is an estimate (USDA portion: 3 oz crumbled = 85 g)"
       },
       "verified": true
     },

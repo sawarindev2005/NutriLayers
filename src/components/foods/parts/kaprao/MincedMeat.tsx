@@ -5,11 +5,12 @@ import { ScatterInstances } from '../shared/ScatterInstances';
 import type { PartProps } from '../shared/partState';
 
 /**
- * Stir-fried minced pork: many small lumpy chunks (low-detail icosahedrons with
+ * Stir-fried minced meat: many small lumpy chunks (low-detail icosahedrons with
  * flat shading look like crumbly meat) piled into a low heap.
- * Two InstancedMeshes = two shades of brown for a more natural look.
+ * Two InstancedMeshes = two shades for a more natural look.
+ * `colors` changes the meat: chicken is pale golden, pork/beef would be darker.
  */
-export function PorkMince({ height, scale }: PartProps) {
+export function MincedMeat({ height, scale, colors }: PartProps & { colors: [string, string] }) {
   const R = 0.95 * scale;
   const place = useCallback(
     (_i: number, random: () => number, obj: THREE.Object3D) => {
@@ -31,12 +32,17 @@ export function PorkMince({ height, scale }: PartProps) {
     <group>
       <ScatterInstances count={n} seed={3} place={place} deps={[place]}>
         <icosahedronGeometry args={[1, 0]} />
-        <FoodMaterial color="#7a4a2c" roughness={0.75} flatShading />
+        <FoodMaterial color={colors[0]} roughness={0.75} flatShading />
       </ScatterInstances>
       <ScatterInstances count={Math.round(n * 0.6)} seed={4} place={place} deps={[place]}>
         <icosahedronGeometry args={[1, 0]} />
-        <FoodMaterial color="#9a6336" roughness={0.7} flatShading />
+        <FoodMaterial color={colors[1]} roughness={0.7} flatShading />
       </ScatterInstances>
     </group>
   );
+}
+
+/** minced chicken stir-fried with soy/oyster sauce: light golden-brown */
+export function MincedChicken(props: PartProps) {
+  return <MincedMeat {...props} colors={['#b98552', '#d3a66b']} />;
 }

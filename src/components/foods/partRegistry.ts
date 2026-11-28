@@ -15,7 +15,7 @@ import { Mozzarella } from './parts/pizza/Mozzarella';
 import { GreenPepper, Olives, Pepperoni } from './parts/pizza/Toppings';
 // kaprao
 import { RiceMound } from './parts/kaprao/RiceMound';
-import { PorkMince } from './parts/kaprao/PorkMince';
+import { MincedChicken } from './parts/kaprao/MincedMeat';
 import { Chili, HolyBasil } from './parts/kaprao/HolyBasil';
 import { FriedEgg } from './parts/kaprao/FriedEgg';
 // salad
@@ -67,7 +67,7 @@ export const PART_COMPONENTS: Record<string, ComponentType<PartProps>> = {
   Olives,
   // kaprao
   RiceMound,
-  PorkMince,
+  MincedChicken,
   HolyBasil,
   Chili,
   FriedEgg,

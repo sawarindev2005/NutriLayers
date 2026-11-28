@@ -163,7 +163,7 @@ export function BreadSlice({ height }: PartProps) {
 | กะเพรา | ใบกะเพรา | USDA มีเฉพาะโหระพา/basil ฝรั่ง (#172232) ไม่มีกะเพรา (*Ocimum tenuiflorum*) |
 | กะเพรา | พริกขี้หนู | ใช้ *Peppers, hot chili, red, raw* (#170106) แทน และน้ำหนัก 1 g ต่อเม็ดเป็นค่าประมาณ |
 
-**หมายเหตุอาหารไทย:** ยังไม่ได้เทียบกับตารางคุณค่าทางโภชนาการอาหารไทย (INMUCAL / กรมอนามัย) เพราะเข้าถึงข้อมูลแบบตรวจสอบได้ไม่ได้ ค่ารวมของกะเพราจึงมาจากการบวกส่วนประกอบดิบตามสูตรประมาณ (ข้าว 180 g, หมู 80 g, น้ำมัน 1 ช้อนโต๊ะ ฯลฯ) ไม่ใช่ค่าที่วัดจากจานจริง ไข่ดาวแบบไทยที่ทอดในน้ำมันเยอะจะอมน้ำมันมากกว่าค่า USDA ด้วย
+**หมายเหตุอาหารไทย:** ยังไม่ได้เทียบกับตารางคุณค่าทางโภชนาการอาหารไทย (INMUCAL / กรมอนามัย) เพราะเข้าถึงข้อมูลแบบตรวจสอบได้ไม่ได้ ค่ารวมของกะเพราจึงมาจากการบวกส่วนประกอบดิบตามสูตรประมาณ (ข้าว 180 g, ไก่ 80 g, น้ำมัน 1 ช้อนโต๊ะ ฯลฯ) ไม่ใช่ค่าที่วัดจากจานจริง ไข่ดาวแบบไทยที่ทอดในน้ำมันเยอะจะอมน้ำมันมากกว่าค่า USDA ด้วย
 
 <details>
 <summary>ตารางแหล่งข้อมูลของทุกส่วนประกอบ</summary>
@@ -192,7 +192,7 @@ export function BreadSlice({ height }: PartProps) {
 | พริกหยวกเขียว (Green bell pepper) | 5 g | [170427](https://fdc.nal.usda.gov/food-details/170427/nutrients) Peppers, sweet, green, raw | ✅ |
 | มะกอกดำ (Black olives) | 4.4 g | [169094](https://fdc.nal.usda.gov/food-details/169094/nutrients) Olives, ripe, canned (small-extra large) | ✅ |
 
-### 🍳 ข้าวกะเพราหมูสับไข่ดาว / Holy basil pork with rice & fried egg
+### 🍳 ข้าวกะเพราไก่สับไข่ดาว / Holy basil chicken with rice & fried egg
 
 | ส่วนประกอบ | 1 หน่วย | แหล่งข้อมูล (USDA FDC) | ยืนยันแล้ว |
 |---|---|---|---|
@@ -200,7 +200,7 @@ export function BreadSlice({ height }: PartProps) {
 | น้ำมันพืช (Cooking oil) | 13.6 g | [171411](https://fdc.nal.usda.gov/food-details/171411/nutrients) Oil, soybean, salad or cooking | ✅ |
 | น้ำปลา (Fish sauce) | 6 g | [174531](https://fdc.nal.usda.gov/food-details/174531/nutrients) Sauce, fish, ready-to-serve | ✅ |
 | ซอสหอยนางรม (Oyster sauce) | 6 g | [174529](https://fdc.nal.usda.gov/food-details/174529/nutrients) Sauce, oyster, ready-to-serve | ✅ |
-| หมูสับผัด (Minced pork) | 40 g | [167903](https://fdc.nal.usda.gov/food-details/167903/nutrients) Pork, fresh, ground, cooked | ✅ |
+| ไก่สับผัด (Minced chicken) | 40 g | [171117](https://fdc.nal.usda.gov/food-details/171117/nutrients) Chicken, ground, crumbles, cooked, pan-browned | ✅ |
 | ใบกะเพรา (Holy basil) | 2.5 g | [172232](https://fdc.nal.usda.gov/food-details/172232/nutrients) Basil, fresh | ⚠️ |
 | พริกขี้หนู (Bird's eye chilli) | 1 g | [170106](https://fdc.nal.usda.gov/food-details/170106/nutrients) Peppers, hot chili, red, raw | ⚠️ |
 | ไข่ดาว (Fried egg) | 46 g | [173423](https://fdc.nal.usda.gov/food-details/173423/nutrients) Egg, whole, cooked, fried | ✅ |

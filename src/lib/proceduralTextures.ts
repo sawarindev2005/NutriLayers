@@ -30,7 +30,8 @@ export type TextureName =
   | 'marble'
   | 'wood'
   | 'tiles'
-  | 'steel';
+  | 'steel'
+  | 'salmon';
 
 export interface TexturePair {
   map: THREE.Texture;
@@ -198,6 +199,21 @@ function painterFor(name: TextureName): { size: number; paint: Painter } {
           const bevel = 1 - Math.pow(1 - Math.min(1, Math.min(x, 1 - x) * 8, Math.min(y, 1 - y) * 4), 2);
           const c = mix(0.97 + n(u, v) * 0.03, 0.62, grout);
           return [c, c, c * 0.98, bevel * (1 - grout)];
+        },
+      };
+    }
+    case 'salmon': {
+      // salmon flesh: pale wavy fat lines running diagonally across the fillet.
+      // Exception to the "detail map" rule: this one holds the REAL colours,
+      // so use it with color="#ffffff" (white lines can't be made by darkening orange).
+      const n = makeFbm(131, 4, 3);
+      return {
+        size: 256,
+        paint: (u, v) => {
+          const wave = Math.abs(Math.sin((u * 7 + v * 2 + n(u, v) * 0.8) * Math.PI));
+          const fat = step(0.12, 0.03, wave);
+          const shade = 0.9 + n(u, v) * 0.1;
+          return [mix(0.96, 1, fat) * shade, mix(0.5, 0.88, fat) * shade, mix(0.32, 0.8, fat) * shade, 1 - fat * 0.5];
         },
       };
     }

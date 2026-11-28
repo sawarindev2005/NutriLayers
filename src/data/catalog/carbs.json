@@ -1,0 +1,337 @@
+{
+  "id": "carbs",
+  "order": 1,
+  "macro": "carbs",
+  "emoji": "🍚",
+  "name": {
+    "th": "คาร์โบไฮเดรต",
+    "en": "Carbohydrates"
+  },
+  "description": {
+    "th": "แหล่งพลังงานหลักของร่างกาย ได้จากข้าว แป้ง ธัญพืช และพืชหัว (1 กรัม = 4 kcal)",
+    "en": "The body's main energy source: rice, starches, grains and root vegetables (1 g = 4 kcal)"
+  },
+  "items": [
+    {
+      "id": "whiteRice",
+      "name": {
+        "th": "ข้าวสวย",
+        "en": "Steamed white rice"
+      },
+      "emoji": "🍚",
+      "model": "WhiteRice",
+      "serving": {
+        "name": {
+          "th": "1 ถ้วย",
+          "en": "1 cup"
+        },
+        "grams": 158
+      },
+      "per100g": {
+        "kcal": 130,
+        "protein": 2.69,
+        "carbs": 28.17,
+        "fat": 0.28,
+        "sugar": 0.05,
+        "fiber": 0.4,
+        "sodiumMg": 1
+      },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 168878,
+        "description": "Rice, white, long-grain, regular, enriched, cooked",
+        "url": "https://fdc.nal.usda.gov/food-details/168878/nutrients",
+        "note": "Long-grain white rice (jasmine is a long-grain variety)"
+      },
+      "verified": true
+    },
+    {
+      "id": "brownRice",
+      "name": {
+        "th": "ข้าวกล้อง",
+        "en": "Brown rice"
+      },
+      "emoji": "🍙",
+      "model": "BrownRice",
+      "serving": {
+        "name": {
+          "th": "1 ถ้วย",
+          "en": "1 cup"
+        },
+        "grams": 202
+      },
+      "per100g": {
+        "kcal": 123,
+        "protein": 2.74,
+        "carbs": 25.58,
+        "fat": 0.97,
+        "sugar": 0.24,
+        "fiber": 1.6,
+        "sodiumMg": 4
+      },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 169704,
+        "description": "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",
+        "url": "https://fdc.nal.usda.gov/food-details/169704/nutrients"
+      },
+      "verified": true
+    },
+    {
+      "id": "stickyRice",
+      "name": {
+        "th": "ข้าวเหนียว",
+        "en": "Sticky (glutinous) rice"
+      },
+      "emoji": "🍙",
+      "model": "StickyRice",
+      "serving": {
+        "name": {
+          "th": "1 ถ้วย",
+          "en": "1 cup"
+        },
+        "grams": 174
+      },
+      "per100g": {
+        "kcal": 97,
+        "protein": 2.02,
+        "carbs": 21.09,
+        "fat": 0.19,
+        "sugar": 0.05,
+        "fiber": 1,
+        "sodiumMg": 5
+      },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 169711,
+        "description": "Rice, white, glutinous, unenriched, cooked",
+        "url": "https://fdc.nal.usda.gov/food-details/169711/nutrients"
+      },
+      "verified": true
+    },
+    {
+      "id": "wholeWheatBread",
+      "name": {
+        "th": "ขนมปังโฮลวีต",
+        "en": "Whole-wheat bread"
+      },
+      "emoji": "🍞",
+      "model": "BreadSlice",
+      "serving": {
+        "name": {
+          "th": "1 แผ่น",
+          "en": "1 slice"
+        },
+        "grams": 32
+      },
+      "per100g": {
+        "kcal": 252,
+        "protein": 12.45,
+        "carbs": 42.71,
+        "fat": 3.5,
+        "sugar": 4.34,
+        "fiber": 6,
+        "sodiumMg": 455
+      },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 172688,
+        "description": "Bread, whole-wheat, commercially prepared",
+        "url": "https://fdc.nal.usda.gov/food-details/172688/nutrients"
+      },
+      "verified": true
+    },
+    {
+      "id": "riceNoodles",
+      "name": {
+        "th": "เส้นก๋วยเตี๋ยว (ลวก)",
+        "en": "Rice noodles (cooked)"
+      },
+      "emoji": "🍜",
+      "model": "RiceNoodles",
+      "serving": {
+        "name": {
+          "th": "1 ถ้วย",
+          "en": "1 cup"
+        },
+        "grams": 176
+      },
+      "per100g": {
+        "kcal": 108,
+        "protein": 1.79,
+        "carbs": 24.01,
+        "fat": 0.2,
+        "sugar": 0.03,
+        "fiber": 1,
+        "sodiumMg": 19
+      },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 168914,
+        "description": "Rice noodles, cooked",
+        "url": "https://fdc.nal.usda.gov/food-details/168914/nutrients"
+      },
+      "verified": true
+    },
+    {
+      "id": "pasta",
+      "name": {
+        "th": "พาสต้า (ต้มสุก)",
+        "en": "Pasta (cooked)"
+      },
+      "emoji": "🍝",
+      "model": "Spaghetti",
+      "serving": {
+        "name": {
+          "th": "1 ถ้วย",
+          "en": "1 cup"
+        },
+        "grams": 124
+      },
+      "per100g": {
+        "kcal": 158,
+        "protein": 5.8,
+        "carbs": 30.86,
+        "fat": 0.93,
+        "sugar": 0.56,
+        "fiber": 1.8,
+        "sodiumMg": 1
+      },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 169737,
+        "description": "Pasta, cooked, enriched, without added salt",
+        "url": "https://fdc.nal.usda.gov/food-details/169737/nutrients"
+      },
+      "verified": true
+    },
+    {
+      "id": "potato",
+      "name": {
+        "th": "มันฝรั่งต้ม",
+        "en": "Boiled potato"
+      },
+      "emoji": "🥔",
+      "model": "Potato",
+      "serving": {
+        "name": {
+          "th": "1 หัวกลาง",
+          "en": "1 medium"
+        },
+        "grams": 167
+      },
+      "per100g": {
+        "kcal": 86,
+        "protein": 1.71,
+        "carbs": 20.01,
+        "fat": 0.1,
+        "sugar": 0.89,
+        "fiber": 1.8,
+        "sodiumMg": 5
+      },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 170440,
+        "description": "Potatoes, boiled, cooked without skin, flesh, without salt",
+        "url": "https://fdc.nal.usda.gov/food-details/170440/nutrients"
+      },
+      "verified": true
+    },
+    {
+      "id": "sweetPotato",
+      "name": {
+        "th": "มันเทศอบ",
+        "en": "Baked sweet potato"
+      },
+      "emoji": "🍠",
+      "model": "SweetPotato",
+      "serving": {
+        "name": {
+          "th": "1 หัวกลาง",
+          "en": "1 medium"
+        },
+        "grams": 114
+      },
+      "per100g": {
+        "kcal": 90,
+        "protein": 2.01,
+        "carbs": 20.71,
+        "fat": 0.15,
+        "sugar": 6.48,
+        "fiber": 3.3,
+        "sodiumMg": 36
+      },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 168483,
+        "description": "Sweet potato, cooked, baked in skin, flesh, without salt",
+        "url": "https://fdc.nal.usda.gov/food-details/168483/nutrients"
+      },
+      "verified": true
+    },
+    {
+      "id": "oatmeal",
+      "name": {
+        "th": "ข้าวโอ๊ตต้ม",
+        "en": "Oatmeal (cooked with water)"
+      },
+      "emoji": "🥣",
+      "model": "Oatmeal",
+      "serving": {
+        "name": {
+          "th": "1 ถ้วย",
+          "en": "1 cup"
+        },
+        "grams": 234
+      },
+      "per100g": {
+        "kcal": 71,
+        "protein": 2.54,
+        "carbs": 12,
+        "fat": 1.52,
+        "sugar": 0.27,
+        "fiber": 1.7,
+        "sodiumMg": 4
+      },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 173905,
+        "description": "Cereals, oats, regular and quick, unenriched, cooked with water (includes boiling and microwaving), without salt",
+        "url": "https://fdc.nal.usda.gov/food-details/173905/nutrients"
+      },
+      "verified": true
+    },
+    {
+      "id": "corn",
+      "name": {
+        "th": "ข้าวโพดต้ม",
+        "en": "Boiled sweet corn"
+      },
+      "emoji": "🌽",
+      "model": "CornCob",
+      "serving": {
+        "name": {
+          "th": "1 ฝักกลาง",
+          "en": "1 medium ear"
+        },
+        "grams": 103
+      },
+      "per100g": {
+        "kcal": 96,
+        "protein": 3.41,
+        "carbs": 20.98,
+        "fat": 1.5,
+        "sugar": 4.54,
+        "fiber": 2.4,
+        "sodiumMg": 1
+      },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 169999,
+        "description": "Corn, sweet, yellow, cooked, boiled, drained, without salt",
+        "url": "https://fdc.nal.usda.gov/food-details/169999/nutrients"
+      },
+      "verified": true
+    }
+  ]
+}

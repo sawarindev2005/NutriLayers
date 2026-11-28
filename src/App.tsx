@@ -13,6 +13,9 @@ import { MobileSheet, SHEET_OPEN, SHEET_PEEK } from './components/ui/MobileSheet
 import { NutritionPanel } from './components/ui/NutritionPanel';
 import { PartList } from './components/ui/PartList';
 import { SceneToggle } from './components/ui/SceneToggle';
+import { ViewSwitch } from './components/ui/ViewSwitch';
+import { CatalogView } from './components/catalog/CatalogView';
+import { useHashRoute } from './lib/useHashRoute';
 import { SelectionAnnouncer } from './components/ui/SelectionAnnouncer';
 import { TotalSummary } from './components/ui/TotalSummary';
 
@@ -27,6 +30,7 @@ function useKeyboardShortcuts() {
       if (el.closest('input, textarea, select, [contenteditable="true"]')) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const s = useAppStore.getState();
+      if (s.view !== 'menu') return; // shortcuts belong to the 3D dish viewer
       if (e.key === 'e' || e.key === 'E') s.toggleExploded();
       if (e.key === 'Escape') s.select(null);
     };
@@ -42,6 +46,8 @@ export default function App() {
   const sheetOpen = useAppStore((s) => s.sheetOpen);
   const [webgl] = useState(hasWebGL);
   const [sceneReady, setSceneReady] = useState(false);
+  const view = useAppStore((s) => s.view);
+  useHashRoute();
 
   const header = (
     <header className="pointer-events-none absolute inset-x-0 top-0 z-30 flex flex-wrap items-start gap-x-4 gap-y-2 p-3 lg:flex-nowrap lg:p-4">
@@ -51,17 +57,31 @@ export default function App() {
         </h1>
         <p className="text-xs text-ink-soft lg:text-sm">{t('appTagline')}</p>
       </div>
-      <div className="order-last flex w-full min-w-0 justify-center lg:order-none lg:w-auto lg:flex-1">
-        <FoodPicker />
+      <div className="order-last flex w-full min-w-0 justify-center gap-2 lg:order-none lg:w-auto lg:flex-1">
+        <ViewSwitch />
+        {view === 'menu' && <FoodPicker />}
       </div>
       <div className="flex gap-2">
-        {webgl && <SceneToggle />}
+        {webgl && view === 'menu' && <SceneToggle />}
         <LanguageSwitch />
       </div>
     </header>
   );
 
   const background = 'bg-[radial-gradient(ellipse_at_50%_35%,#fffaf1_0%,#f8ead3_55%,#efd9b8_100%)]';
+
+  // ---- Nutrient-group catalog page (works with or without WebGL) ----
+  if (view === 'catalog') {
+    return (
+      <div className={`relative h-full w-full overflow-y-auto ${background}`}>
+        {header}
+        <main>
+          <CatalogView webgl={webgl} />
+        </main>
+        <Disclaimer className="mx-auto max-w-6xl px-4 pb-6" />
+      </div>
+    );
+  }
 
   // ---- No WebGL: same header, nutrition as a table ----
   if (!webgl) {

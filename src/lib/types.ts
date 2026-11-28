@@ -95,3 +95,35 @@ export interface Food {
 
 /** units chosen by the user, keyed by ingredient id */
 export type UnitsMap = Record<string, number>;
+
+// ---------- Nutrition catalog ("หมวดโภชนาการ") ----------
+
+/** which nutrient a catalog category is about (fiber = vegetables) */
+export type CatalogMacro = 'carbs' | 'protein' | 'fat' | 'fiber';
+
+/** one single food in the catalog, e.g. "chicken breast" (not a whole dish) */
+export interface CatalogItem {
+  id: string;
+  name: LocalizedText;
+  emoji: string;
+  /** name of the 3D model in `catalogRegistry.ts` */
+  model: string;
+  /** a typical serving, e.g. { name: {th:'½ อก', en:'½ breast'}, grams: 86 } */
+  serving: { name: LocalizedText; grams: number };
+  per100g: Nutrients;
+  /** nutrients USDA does not report for this food (stored as 0, shown as "–") */
+  notReported?: NutrientKey[];
+  source: NutritionSource;
+  verified: boolean;
+}
+
+/** one tab of the catalog, stored as `src/data/catalog/<id>.json` */
+export interface CatalogCategory {
+  id: string;
+  order: number;
+  macro: CatalogMacro;
+  emoji: string;
+  name: LocalizedText;
+  description: LocalizedText;
+  items: CatalogItem[];
+}

@@ -64,6 +64,19 @@ const dict = {
   },
   grams: { th: 'กรัม', en: 'g' },
   kitchenScene: { th: 'ฉากครัว', en: 'Kitchen' },
+  viewMenu: { th: 'เมนู 3D', en: '3D dishes' },
+  viewCatalog: { th: 'หมวดโภชนาการ', en: 'Nutrient guide' },
+  catalogTitle: { th: 'อาหารแต่ละหมวดโภชนาการ', en: 'Foods by nutrient group' },
+  catalogHint: { th: 'แตะการ์ดเพื่อดูโมเดล 3D และค่าโภชนาการแบบละเอียด', en: 'Tap a card for the 3D model and full nutrition facts' },
+  sortBy: { th: 'เรียงตาม', en: 'Sort by' },
+  basis: { th: 'แสดงค่า', en: 'Show values' },
+  per100g: { th: 'ต่อ 100 กรัม', en: 'per 100 g' },
+  perServing: { th: 'ต่อ 1 ที่เสิร์ฟ', en: 'per serving' },
+  servings: { th: 'จำนวนที่เสิร์ฟ', en: 'Servings' },
+  notReported: { th: 'ไม่มีข้อมูล', en: 'not reported' },
+  notReportedHint: { th: '– = USDA ไม่ได้ระบุค่านี้', en: '– = not reported by USDA' },
+  itemsCount: { th: 'รายการ', en: 'items' },
+  serving: { th: 'ที่เสิร์ฟ', en: 'serving' },
 } satisfies Record<string, LocalizedText>;
 
 export type TranslationKey = keyof typeof dict;

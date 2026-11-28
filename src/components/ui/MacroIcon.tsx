@@ -1,11 +1,14 @@
 import { MACROS, type MacroKey } from '../../lib/macros';
 
+/** colour of the fiber/vegetable icon (separate from the three energy macros) */
+export const FIBER_COLOR = '#4f8a3c';
+
 /**
  * Small icons so macros are never told apart by colour alone:
- * protein = drumstick, carbs = wheat grain, fat = droplet.
+ * protein = drumstick, carbs = wheat grain, fat = droplet, fiber = leaf.
  */
-export function MacroIcon({ macro, size = 16 }: { macro: MacroKey; size?: number }) {
-  const color = MACROS.find((m) => m.key === macro)!.color;
+export function MacroIcon({ macro, size = 16 }: { macro: MacroKey | 'fiber'; size?: number }) {
+  const color = macro === 'fiber' ? FIBER_COLOR : MACROS.find((m) => m.key === macro)!.color;
   return (
     <svg width={size} height={size} viewBox="0 0 16 16" aria-hidden="true" className="shrink-0">
       {macro === 'protein' && (
@@ -26,6 +29,12 @@ export function MacroIcon({ macro, size = 16 }: { macro: MacroKey; size?: number
         </>
       )}
       {macro === 'fat' && <path d="M8 1.5C8 1.5 3 7.4 3 10.4a5 5 0 0 0 10 0C13 7.4 8 1.5 8 1.5Z" fill={color} />}
+      {macro === 'fiber' && (
+        <>
+          <path d="M3 13C3 6 7 2.5 14 2c-.4 7-4 11-11 11Z" fill={color} />
+          <path d="M3 13 10 6" stroke="#ffffff" strokeWidth="1.1" strokeLinecap="round" />
+        </>
+      )}
     </svg>
   );
 }

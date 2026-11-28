@@ -1,0 +1,280 @@
+{
+  "id": "vegetables",
+  "order": 4,
+  "macro": "fiber",
+  "emoji": "🥦",
+  "name": {
+    "th": "ผักและใยอาหาร",
+    "en": "Vegetables & fiber"
+  },
+  "description": {
+    "th": "พลังงานต่ำ แต่ให้ใยอาหาร วิตามิน และแร่ธาตุ ช่วยระบบขับถ่ายและทำให้อิ่มนาน",
+    "en": "Low in energy but rich in fiber, vitamins and minerals; good for digestion and fullness"
+  },
+  "items": [
+    {
+      "id": "broccoli",
+      "name": {
+        "th": "บรอกโคลี (ต้ม)",
+        "en": "Broccoli (boiled)"
+      },
+      "emoji": "🥦",
+      "model": "Broccoli",
+      "serving": {
+        "name": {
+          "th": "½ ถ้วย",
+          "en": "½ cup"
+        },
+        "grams": 78
+      },
+      "per100g": {
+        "kcal": 35,
+        "protein": 2.38,
+        "carbs": 7.18,
+        "fat": 0.41,
+        "sugar": 1.39,
+        "fiber": 3.3,
+        "sodiumMg": 41
+      },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 169967,
+        "description": "Broccoli, cooked, boiled, drained, without salt",
+        "url": "https://fdc.nal.usda.gov/food-details/169967/nutrients"
+      },
+      "verified": true
+    },
+    {
+      "id": "chineseKale",
+      "name": {
+        "th": "คะน้า (สุก)",
+        "en": "Chinese kale / gai lan (cooked)"
+      },
+      "emoji": "🥬",
+      "model": "ChineseKale",
+      "serving": {
+        "name": {
+          "th": "1 ถ้วย",
+          "en": "1 cup"
+        },
+        "grams": 88
+      },
+      "per100g": {
+        "kcal": 22,
+        "protein": 1.14,
+        "carbs": 3.81,
+        "fat": 0.72,
+        "sugar": 0.84,
+        "fiber": 2.5,
+        "sodiumMg": 7
+      },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 169392,
+        "description": "Broccoli, chinese, cooked",
+        "url": "https://fdc.nal.usda.gov/food-details/169392/nutrients",
+        "note": "USDA name: \"Broccoli, chinese\" = gai lan (คะน้า)"
+      },
+      "verified": true
+    },
+    {
+      "id": "morningGlory",
+      "name": {
+        "th": "ผักบุ้ง (ต้ม)",
+        "en": "Water spinach / morning glory (boiled)"
+      },
+      "emoji": "🌿",
+      "model": "MorningGlory",
+      "serving": {
+        "name": {
+          "th": "1 ถ้วย",
+          "en": "1 cup"
+        },
+        "grams": 98
+      },
+      "per100g": {
+        "kcal": 20,
+        "protein": 2.08,
+        "carbs": 3.7,
+        "fat": 0.24,
+        "sugar": 0,
+        "fiber": 1.9,
+        "sodiumMg": 122
+      },
+      "notReported": [
+        "sugar"
+      ],
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 169302,
+        "description": "Water convolvulus, cooked, boiled, drained, without salt",
+        "url": "https://fdc.nal.usda.gov/food-details/169302/nutrients"
+      },
+      "verified": true
+    },
+    {
+      "id": "carrot",
+      "name": {
+        "th": "แครอท",
+        "en": "Carrot (raw)"
+      },
+      "emoji": "🥕",
+      "model": "Carrot",
+      "serving": {
+        "name": {
+          "th": "1 หัวกลาง",
+          "en": "1 medium"
+        },
+        "grams": 61
+      },
+      "per100g": {
+        "kcal": 41,
+        "protein": 0.93,
+        "carbs": 9.58,
+        "fat": 0.24,
+        "sugar": 4.74,
+        "fiber": 2.8,
+        "sodiumMg": 69
+      },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 170393,
+        "description": "Carrots, raw",
+        "url": "https://fdc.nal.usda.gov/food-details/170393/nutrients"
+      },
+      "verified": true
+    },
+    {
+      "id": "longBeans",
+      "name": {
+        "th": "ถั่วฝักยาว (ต้ม)",
+        "en": "Yardlong beans (boiled)"
+      },
+      "emoji": "🫛",
+      "model": "LongBeans",
+      "serving": {
+        "name": {
+          "th": "1 ถ้วย",
+          "en": "1 cup"
+        },
+        "grams": 104
+      },
+      "per100g": {
+        "kcal": 47,
+        "protein": 2.53,
+        "carbs": 9.18,
+        "fat": 0.1,
+        "sugar": 0,
+        "fiber": 0,
+        "sodiumMg": 4
+      },
+      "notReported": [
+        "sugar",
+        "fiber"
+      ],
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 169223,
+        "description": "Yardlong bean, cooked, boiled, drained, without salt",
+        "url": "https://fdc.nal.usda.gov/food-details/169223/nutrients"
+      },
+      "verified": true
+    },
+    {
+      "id": "cabbage",
+      "name": {
+        "th": "กะหล่ำปลี",
+        "en": "Cabbage (raw)"
+      },
+      "emoji": "🥬",
+      "model": "Cabbage",
+      "serving": {
+        "name": {
+          "th": "1 ถ้วย (ซอย)",
+          "en": "1 cup shredded"
+        },
+        "grams": 70
+      },
+      "per100g": {
+        "kcal": 25,
+        "protein": 1.28,
+        "carbs": 5.8,
+        "fat": 0.1,
+        "sugar": 3.2,
+        "fiber": 2.5,
+        "sodiumMg": 18
+      },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 169975,
+        "description": "Cabbage, raw",
+        "url": "https://fdc.nal.usda.gov/food-details/169975/nutrients"
+      },
+      "verified": true
+    },
+    {
+      "id": "pumpkin",
+      "name": {
+        "th": "ฟักทอง (ต้ม)",
+        "en": "Pumpkin (boiled)"
+      },
+      "emoji": "🎃",
+      "model": "Pumpkin",
+      "serving": {
+        "name": {
+          "th": "1 ถ้วย",
+          "en": "1 cup"
+        },
+        "grams": 245
+      },
+      "per100g": {
+        "kcal": 20,
+        "protein": 0.72,
+        "carbs": 4.9,
+        "fat": 0.07,
+        "sugar": 2.08,
+        "fiber": 1.1,
+        "sodiumMg": 1
+      },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 168449,
+        "description": "Pumpkin, cooked, boiled, drained, without salt",
+        "url": "https://fdc.nal.usda.gov/food-details/168449/nutrients"
+      },
+      "verified": true
+    },
+    {
+      "id": "spinach",
+      "name": {
+        "th": "ผักโขม (ต้ม)",
+        "en": "Spinach (boiled)"
+      },
+      "emoji": "🥬",
+      "model": "Spinach",
+      "serving": {
+        "name": {
+          "th": "1 ถ้วย",
+          "en": "1 cup"
+        },
+        "grams": 180
+      },
+      "per100g": {
+        "kcal": 23,
+        "protein": 2.97,
+        "carbs": 3.75,
+        "fat": 0.26,
+        "sugar": 0.43,
+        "fiber": 2.4,
+        "sodiumMg": 70
+      },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 168463,
+        "description": "Spinach, cooked, boiled, drained, without salt",
+        "url": "https://fdc.nal.usda.gov/food-details/168463/nutrients"
+      },
+      "verified": true
+    }
+  ]
+}

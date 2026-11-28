@@ -22,6 +22,8 @@ interface FoodMaterialProps {
   bumpScale?: number;
   /** 0…1: a thin glossy "wet" layer on top (sauce, egg yolk, glazed plate). Uses the physical material. */
   clearcoat?: number;
+  /** for meshes with several material slots, e.g. attach="material-1" (ExtrudeGeometry sides) */
+  attach?: string;
 }
 
 /** how strongly a part glows / how opaque it is, per visual state */
@@ -56,6 +58,7 @@ export function FoodMaterial({
   repeat = [1, 1],
   bumpScale = 1,
   clearcoat = 0,
+  attach,
 }: FoodMaterialProps) {
   const ref = useRef<THREE.MeshStandardMaterial>(null);
   const state = usePartState();
@@ -97,6 +100,7 @@ export function FoodMaterial({
     map: tex?.map ?? null,
     bumpMap: tex?.bump ?? null,
     bumpScale: tex ? bumpScale : 1,
+    ...(attach ? { attach } : {}),
   };
 
   return clearcoat > 0 ? (

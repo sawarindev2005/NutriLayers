@@ -1,0 +1,240 @@
+{
+  "id": "fat",
+  "order": 3,
+  "macro": "fat",
+  "emoji": "🥑",
+  "name": {
+    "th": "ไขมัน",
+    "en": "Fat"
+  },
+  "description": {
+    "th": "ให้พลังงานสูงที่สุด และช่วยดูดซึมวิตามิน A D E K ได้จากน้ำมัน ถั่ว เมล็ดพืช และนม (1 กรัม = 9 kcal)",
+    "en": "The most energy-dense nutrient; helps absorb vitamins A, D, E, K: oils, nuts, seeds and dairy (1 g = 9 kcal)"
+  },
+  "items": [
+    {
+      "id": "avocado",
+      "name": {
+        "th": "อะโวคาโด",
+        "en": "Avocado"
+      },
+      "emoji": "🥑",
+      "model": "AvocadoHalf",
+      "serving": {
+        "name": {
+          "th": "1 ส่วน",
+          "en": "1 serving"
+        },
+        "grams": 50
+      },
+      "per100g": {
+        "kcal": 160,
+        "protein": 2,
+        "carbs": 8.53,
+        "fat": 14.66,
+        "sugar": 0.66,
+        "fiber": 6.7,
+        "sodiumMg": 7
+      },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 171705,
+        "description": "Avocados, raw, all commercial varieties",
+        "url": "https://fdc.nal.usda.gov/food-details/171705/nutrients"
+      },
+      "verified": true
+    },
+    {
+      "id": "oliveOil",
+      "name": {
+        "th": "น้ำมันมะกอก",
+        "en": "Olive oil"
+      },
+      "emoji": "🫒",
+      "model": "OliveOil",
+      "serving": {
+        "name": {
+          "th": "1 ช้อนโต๊ะ",
+          "en": "1 tbsp"
+        },
+        "grams": 13.5
+      },
+      "per100g": {
+        "kcal": 884,
+        "protein": 0,
+        "carbs": 0,
+        "fat": 100,
+        "sugar": 0,
+        "fiber": 0,
+        "sodiumMg": 2
+      },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 171413,
+        "description": "Oil, olive, salad or cooking",
+        "url": "https://fdc.nal.usda.gov/food-details/171413/nutrients"
+      },
+      "verified": true
+    },
+    {
+      "id": "peanuts",
+      "name": {
+        "th": "ถั่วลิสงอบ",
+        "en": "Dry-roasted peanuts"
+      },
+      "emoji": "🥜",
+      "model": "Peanuts",
+      "serving": {
+        "name": {
+          "th": "1 ออนซ์",
+          "en": "1 oz"
+        },
+        "grams": 28
+      },
+      "per100g": {
+        "kcal": 587,
+        "protein": 24.35,
+        "carbs": 21.26,
+        "fat": 49.66,
+        "sugar": 4.9,
+        "fiber": 8.4,
+        "sodiumMg": 6
+      },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 173806,
+        "description": "Peanuts, all types, dry-roasted, without salt",
+        "url": "https://fdc.nal.usda.gov/food-details/173806/nutrients"
+      },
+      "verified": true
+    },
+    {
+      "id": "almonds",
+      "name": {
+        "th": "อัลมอนด์",
+        "en": "Almonds"
+      },
+      "emoji": "🌰",
+      "model": "Almonds",
+      "serving": {
+        "name": {
+          "th": "1 ออนซ์ (23 เม็ด)",
+          "en": "1 oz (23 nuts)"
+        },
+        "grams": 28
+      },
+      "per100g": {
+        "kcal": 579,
+        "protein": 21.15,
+        "carbs": 21.55,
+        "fat": 49.93,
+        "sugar": 4.35,
+        "fiber": 12.5,
+        "sodiumMg": 1
+      },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 170567,
+        "description": "Nuts, almonds",
+        "url": "https://fdc.nal.usda.gov/food-details/170567/nutrients"
+      },
+      "verified": true
+    },
+    {
+      "id": "butter",
+      "name": {
+        "th": "เนย (เค็ม)",
+        "en": "Butter, salted"
+      },
+      "emoji": "🧈",
+      "model": "Butter",
+      "serving": {
+        "name": {
+          "th": "1 ช้อนโต๊ะ",
+          "en": "1 tbsp"
+        },
+        "grams": 14.2
+      },
+      "per100g": {
+        "kcal": 717,
+        "protein": 0.85,
+        "carbs": 0.06,
+        "fat": 81.11,
+        "sugar": 0.06,
+        "fiber": 0,
+        "sodiumMg": 643
+      },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 173410,
+        "description": "Butter, salted",
+        "url": "https://fdc.nal.usda.gov/food-details/173410/nutrients"
+      },
+      "verified": true
+    },
+    {
+      "id": "coconutMilk",
+      "name": {
+        "th": "กะทิ",
+        "en": "Coconut milk"
+      },
+      "emoji": "🥥",
+      "model": "CoconutMilk",
+      "serving": {
+        "name": {
+          "th": "1 ช้อนโต๊ะ",
+          "en": "1 tbsp"
+        },
+        "grams": 15
+      },
+      "per100g": {
+        "kcal": 230,
+        "protein": 2.29,
+        "carbs": 5.54,
+        "fat": 23.84,
+        "sugar": 3.34,
+        "fiber": 2.2,
+        "sodiumMg": 15
+      },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 170172,
+        "description": "Nuts, coconut milk, raw (liquid expressed from grated meat and water)",
+        "url": "https://fdc.nal.usda.gov/food-details/170172/nutrients"
+      },
+      "verified": true
+    },
+    {
+      "id": "cheddar",
+      "name": {
+        "th": "ชีสเชดดาร์",
+        "en": "Cheddar cheese"
+      },
+      "emoji": "🧀",
+      "model": "CheddarWedge",
+      "serving": {
+        "name": {
+          "th": "1 แผ่น",
+          "en": "1 slice"
+        },
+        "grams": 21
+      },
+      "per100g": {
+        "kcal": 410,
+        "protein": 24.25,
+        "carbs": 2.13,
+        "fat": 33.82,
+        "sugar": 0.27,
+        "fiber": 0,
+        "sodiumMg": 644
+      },
+      "source": {
+        "database": "USDA FoodData Central (SR Legacy)",
+        "fdcId": 170899,
+        "description": "Cheese, cheddar, sharp, sliced",
+        "url": "https://fdc.nal.usda.gov/food-details/170899/nutrients"
+      },
+      "verified": true
+    }
+  ]
+}

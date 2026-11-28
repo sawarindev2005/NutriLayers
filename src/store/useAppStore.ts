@@ -3,6 +3,7 @@ import { create } from 'zustand';
 import { computeLayout } from '../lib/layout';
 import { persist } from 'zustand/middleware';
 import { defaultUnits, getFood, getFoods } from '../lib/foodRepository';
+import { getCatalog } from '../lib/catalogRepository';
 import type { Lang, UnitsMap } from '../lib/types';
 
 /**
@@ -22,10 +23,18 @@ interface AppState {
   sheetOpen: boolean;
   /** show the 3D chef's-kitchen backdrop (false = plain gradient) */
   kitchen: boolean;
+  /** which page: the 3D dish viewer or the nutrition catalog */
+  view: 'menu' | 'catalog';
+  /** catalog: open tab (category id) and the item shown in the detail dialog */
+  catalogTab: string;
+  catalogItemId: string | null;
 
   selectFood: (foodId: string) => void;
   setSheetOpen: (open: boolean) => void;
   setKitchen: (on: boolean) => void;
+  setView: (view: 'menu' | 'catalog') => void;
+  setCatalogTab: (tab: string) => void;
+  openCatalogItem: (itemId: string | null) => void;
   setUnits: (ingredientId: string, units: number) => void;
   resetUnits: () => void;
   toggleExploded: () => void;
@@ -50,6 +59,13 @@ export const useAppStore = create<AppState>()(
       lang: 'th',
       sheetOpen: false,
       kitchen: true,
+      view: 'menu',
+      catalogTab: getCatalog()[0]?.id ?? '',
+      catalogItemId: null,
+
+      setView: (view) => set({ view, catalogItemId: null, selectedId: null, hoveredId: null }),
+      setCatalogTab: (catalogTab) => set({ catalogTab, catalogItemId: null }),
+      openCatalogItem: (catalogItemId) => set({ catalogItemId }),
 
       setKitchen: (kitchen) => set({ kitchen }),
 

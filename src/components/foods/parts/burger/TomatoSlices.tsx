@@ -14,11 +14,11 @@ export function TomatoSlices({ height, count }: PartProps) {
         <group key={i} position={[x, 0, z]} rotation-y={i * 0.9}>
           <mesh position-y={h / 2} castShadow receiveShadow>
             <cylinderGeometry args={[0.52, 0.52, h, 32]} />
-            <FoodMaterial color="#d63a28" roughness={0.35} sheen={0.05} />
+            <FoodMaterial color="#d63a28" roughness={0.35} sheen={0.05} clearcoat={0.5} />
           </mesh>
           <mesh position-y={h + 0.002} rotation-x={-Math.PI / 2}>
             <circleGeometry args={[0.44, 32]} />
-            <FoodMaterial color="#ee5f45" roughness={0.3} sheen={0.06} />
+            <FoodMaterial color="#ee5f45" roughness={0.3} sheen={0.06} clearcoat={0.6} />
           </mesh>
           {/* 4 seed pockets */}
           {[0, 1, 2, 3].map((s) => (

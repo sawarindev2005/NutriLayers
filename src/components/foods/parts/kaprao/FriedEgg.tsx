@@ -32,15 +32,15 @@ export function FriedEgg({ height, count }: PartProps) {
         <group key={i} position={[x, 0, z]} rotation-y={i * 2.1}>
           {/* crispy brown frill, slightly larger and under the white */}
           <mesh geometry={white} scale={[1.1, 0.5, 1.1]} castShadow receiveShadow>
-            <FoodMaterial color="#c58a3e" roughness={0.75} />
+            <FoodMaterial color="#c58a3e" roughness={0.7} texture="crust" repeat={[4, 1]} bumpScale={1} />
           </mesh>
           <mesh geometry={white} position-y={height * 0.04} castShadow receiveShadow>
-            <FoodMaterial color="#fbf7ee" roughness={0.35} />
+            <FoodMaterial color="#fbf7ee" roughness={0.35} texture="eggWhite" bumpScale={0.4} clearcoat={0.3} />
           </mesh>
           {/* yolk: a squashed half-sphere (phi/theta args cut a sphere in half) */}
           <mesh position={[0.08, height * 0.32, -0.05]} scale={[1, 0.62, 1]} castShadow>
             <sphereGeometry args={[0.28, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2]} />
-            <FoodMaterial color="#f5a114" roughness={0.18} sheen={0.08} />
+            <FoodMaterial color="#f5a114" roughness={0.18} sheen={0.08} clearcoat={1} />
           </mesh>
         </group>
       ))}

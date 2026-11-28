@@ -27,7 +27,7 @@ export function Sauce({ height, scale, color = '#b81f1b', radius = 0.85 }: PartP
 
   return (
     <mesh geometry={geometry} scale={[scale, 1, scale]} receiveShadow>
-      <FoodMaterial color={color} roughness={0.2} />
+      <FoodMaterial color={color} roughness={0.2} clearcoat={0.8} />
     </mesh>
   );
 }

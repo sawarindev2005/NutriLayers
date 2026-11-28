@@ -24,11 +24,11 @@ export function BunBottom({ height }: PartProps) {
   return (
     <group>
       <mesh geometry={geometry} castShadow receiveShadow>
-        <FoodMaterial color="#c47a34" roughness={0.6} />
+        <FoodMaterial color="#cc8640" roughness={0.55} texture="crust" repeat={[4, 1]} bumpScale={0.8} />
       </mesh>
       <mesh position-y={h + 0.003} rotation-x={-Math.PI / 2} receiveShadow>
         <circleGeometry args={[R * 0.95, 48]} />
-        <FoodMaterial color="#efd09a" roughness={0.9} />
+        <FoodMaterial color="#efd09a" roughness={0.9} texture="crumb" repeat={[3, 3]} bumpScale={1.2} />
       </mesh>
     </group>
   );

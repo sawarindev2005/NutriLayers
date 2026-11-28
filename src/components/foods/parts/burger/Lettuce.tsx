@@ -32,7 +32,7 @@ export function Lettuce({ height, index }: PartProps) {
   return (
     <mesh geometry={geometry} rotation-x={-Math.PI / 2} position-y={h * 0.5} castShadow receiveShadow>
       {/* DoubleSide: a leaf is thin, so we must see both its faces */}
-      <FoodMaterial color={index % 2 ? '#7cc24a' : '#62ad38'} roughness={0.55} side={THREE.DoubleSide} />
+      <FoodMaterial color={index % 2 ? '#7cc24a' : '#62ad38'} roughness={0.55} side={THREE.DoubleSide} texture="leaf" bumpScale={0.6} />
     </mesh>
   );
 }

@@ -31,12 +31,12 @@ export function BunTop({ height }: PartProps) {
   return (
     <group>
       <mesh geometry={domeGeometry} castShadow receiveShadow>
-        <FoodMaterial color="#c9782f" roughness={0.55} />
+        <FoodMaterial color="#d08a3e" roughness={0.5} texture="crust" repeat={[4, 2]} bumpScale={0.8} />
       </mesh>
       {/* soft crumb on the cut side (facing down) */}
       <mesh position-y={0.002} rotation-x={Math.PI / 2}>
         <circleGeometry args={[R * 0.96, 48]} />
-        <FoodMaterial color="#f0d39d" roughness={0.9} />
+        <FoodMaterial color="#f0d39d" roughness={0.9} texture="crumb" repeat={[3, 3]} bumpScale={1.2} />
       </mesh>
       <SesameSeeds h={h} color="#f6ecd2" seed={1} count={70} />
       <SesameSeeds h={h} color="#2b2320" seed={2} count={30} />

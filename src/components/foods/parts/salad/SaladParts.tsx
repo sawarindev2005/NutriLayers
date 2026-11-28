@@ -43,7 +43,7 @@ export function RomaineBed({ height, scale }: PartProps) {
             castShadow
             receiveShadow
           >
-            <FoodMaterial color={i % 3 === 0 ? '#86c45a' : i % 3 === 1 ? '#5aa33d' : '#3f8a33'} roughness={0.5} side={THREE.DoubleSide} />
+            <FoodMaterial color={i % 3 === 0 ? '#86c45a' : i % 3 === 1 ? '#5aa33d' : '#3f8a33'} roughness={0.5} side={THREE.DoubleSide} texture="leaf" bumpScale={0.6} />
           </mesh>
         );
       })}
@@ -101,7 +101,7 @@ export function CherryTomatoes({ height, count }: PartProps) {
         <group key={i} position={[x, r, z]}>
           <mesh scale={[1, 0.92, 1]} castShadow receiveShadow>
             <sphereGeometry args={[r, 24, 16]} />
-            <FoodMaterial color="#e0352b" roughness={0.2} sheen={0.04} />
+            <FoodMaterial color="#e0352b" roughness={0.2} sheen={0.04} clearcoat={0.8} />
           </mesh>
           {/* tiny green star where the stem was */}
           <mesh position-y={r * 0.9} rotation-x={-Math.PI / 2}>
@@ -125,7 +125,7 @@ export function ChickenStrips({ height, count }: PartProps) {
           <group key={i} position={[(col - 1.5) * 0.27, row * 0.06, row * 0.75 - (count - 1) * 0.37]} rotation-y={(col - 1.5) * 0.08}>
             <mesh position-y={height / 2} castShadow receiveShadow>
               <boxGeometry args={[0.24, height, 0.7]} />
-              <FoodMaterial color="#d9a467" roughness={0.65} />
+              <FoodMaterial color="#d9a467" roughness={0.6} texture="seared" repeat={[1, 2]} bumpScale={0.8} />
             </mesh>
             {[-0.2, 0, 0.2].map((z) => (
               <mesh key={z} position={[0, height + 0.002, z]} rotation-x={-Math.PI / 2}>

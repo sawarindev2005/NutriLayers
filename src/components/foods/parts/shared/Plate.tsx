@@ -27,7 +27,7 @@ export function Plate({ height }: { height: number }) {
 
   return (
     <mesh geometry={geometry} receiveShadow castShadow>
-      <FoodMaterial color="#f7f4ee" roughness={0.25} side={THREE.DoubleSide} />
+      <FoodMaterial color="#f7f4ee" roughness={0.3} side={THREE.DoubleSide} clearcoat={0.7} />
     </mesh>
   );
 }

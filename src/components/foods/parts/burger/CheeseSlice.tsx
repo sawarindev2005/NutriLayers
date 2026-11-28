@@ -28,7 +28,7 @@ export function CheeseSlice({ height, index }: PartProps) {
   return (
     <mesh geometry={geometry} rotation-y={Math.PI / 4 + index * 0.4} castShadow receiveShadow>
       {/* low roughness = a bit shiny, like melted cheese */}
-      <FoodMaterial color="#f5ad24" roughness={0.4} sheen={0.06} />
+      <FoodMaterial color="#f5ad24" roughness={0.4} sheen={0.06} texture="cheese" bumpScale={0.4} clearcoat={0.25} />
     </mesh>
   );
 }

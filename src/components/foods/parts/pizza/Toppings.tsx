@@ -24,7 +24,7 @@ export function Pepperoni({ height, count }: PartProps) {
         <group key={i} position={[x, 0, z]} rotation={[0.08 * Math.sin(i * 3), i, 0.08 * Math.cos(i * 2)]}>
           <mesh position-y={height / 2} castShadow receiveShadow>
             <cylinderGeometry args={[0.17, 0.16, height, 24]} />
-            <FoodMaterial color="#a32d1c" roughness={0.45} />
+            <FoodMaterial color="#a32d1c" roughness={0.45} texture="skin" bumpScale={0.6} clearcoat={0.4} />
           </mesh>
           <mesh position-y={height + 0.001} rotation-x={-Math.PI / 2}>
             <circleGeometry args={[0.13, 24]} />

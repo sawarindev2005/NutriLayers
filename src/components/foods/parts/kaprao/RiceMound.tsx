@@ -44,7 +44,7 @@ export function RiceMound({ height, scale }: PartProps) {
     // the whole mound grows uniformly; grains are placed on the un-scaled dome
     <group scale={[scale, scale, scale]}>
       <mesh geometry={dome} castShadow receiveShadow>
-        <FoodMaterial color="#efeadd" roughness={0.8} />
+        <FoodMaterial color="#efeadd" roughness={0.8} texture="rice" repeat={[3, 3]} bumpScale={0.3} />
       </mesh>
       <ScatterInstances count={420} seed={5} place={placeGrain} deps={[placeGrain]} castShadow={false}>
         <sphereGeometry args={[1, 6, 4]} />

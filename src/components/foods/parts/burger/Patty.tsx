@@ -38,7 +38,7 @@ export function Patty({ height, index }: PartProps) {
 
   return (
     <mesh geometry={geometry} rotation-y={index * 1.3} castShadow receiveShadow>
-      <FoodMaterial color="#5a3320" roughness={0.95} />
+      <FoodMaterial color="#6a3d25" roughness={0.85} texture="seared" repeat={[3, 1]} bumpScale={1.2} />
     </mesh>
   );
 }

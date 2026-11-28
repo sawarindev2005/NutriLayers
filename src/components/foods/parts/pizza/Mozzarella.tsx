@@ -22,7 +22,7 @@ export function Mozzarella({ height, index }: PartProps) {
 
   return (
     <mesh geometry={geometry} position-x={PIZZA_SHIFT_X} castShadow receiveShadow>
-      <FoodMaterial color="#f7e2a1" roughness={0.45} sheen={0.05} />
+      <FoodMaterial color="#f7e2a1" roughness={0.45} sheen={0.05} texture="cheese" repeat={[2, 2]} bumpScale={0.5} clearcoat={0.3} />
     </mesh>
   );
 }

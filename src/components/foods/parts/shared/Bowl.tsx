@@ -26,7 +26,7 @@ export function Bowl({ height }: { height: number }) {
 
   return (
     <mesh geometry={geometry} receiveShadow castShadow>
-      <FoodMaterial color="#2f6f6a" roughness={0.35} side={THREE.DoubleSide} />
+      <FoodMaterial color="#2f6f6a" roughness={0.4} side={THREE.DoubleSide} clearcoat={0.6} />
     </mesh>
   );
 }

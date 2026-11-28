@@ -8,7 +8,7 @@ export function PizzaSauce({ height }: PartProps) {
   const geometry = useDisposable(() => createWedgeGeometry(height, 0.22), [height]);
   return (
     <mesh geometry={geometry} position-x={PIZZA_SHIFT_X} receiveShadow>
-      <FoodMaterial color="#b8321d" roughness={0.3} />
+      <FoodMaterial color="#b8321d" roughness={0.3} clearcoat={0.6} />
     </mesh>
   );
 }

@@ -1,29 +1,50 @@
+import { Environment, Lightformer } from '@react-three/drei';
+import { useMediaQuery } from '../../lib/hooks';
+
 /**
- * Lighting setup (no HDR files from the internet — all lights are built in code):
- * - hemisphereLight: soft sky (warm) / ground (cool) fill light from all directions
+ * Lighting setup (no HDR files from the internet — everything is built in code):
+ *
+ * - <Environment> + <Lightformer>: we place a few glowing panels ("softboxes", a window)
+ *   around an invisible room and render them ONCE into an environment map.
+ *   Every material then picks up soft light and believable reflections from it —
+ *   that is what makes sauce, cheese and steel look shiny instead of plastic.
  * - directionalLight "key": the main sun-like light that casts the shadows
- * - directionalLight "rim": a light from behind that outlines the food's edges
+ * - hemisphereLight: a weak sky/ground fill so shadows are never pitch black
  */
 export function Lights() {
+  const isDesktop = useMediaQuery('(min-width: 1024px)');
+  const shadowSize = isDesktop ? 2048 : 1024; // sharper shadows where the GPU can afford it
+
   return (
     <>
-      <hemisphereLight args={['#fff6e6', '#a7b8a0', 1.1]} />
+      <Environment resolution={256} frames={1} environmentIntensity={0.75}>
+        {/* big warm softbox above the counter */}
+        <Lightformer form="rect" intensity={2.2} color="#fff1dc" position={[0, 6, 2]} rotation-x={Math.PI / 2} scale={[8, 4, 1]} />
+        {/* kitchen window on the left: cooler daylight */}
+        <Lightformer form="rect" intensity={1.6} color="#e9f2ff" position={[-6, 3, 1]} rotation-y={Math.PI / 2} scale={[4, 3, 1]} />
+        {/* warm bounce from the right (wood cabinets) */}
+        <Lightformer form="rect" intensity={0.8} color="#ffcf9a" position={[6, 2, -1]} rotation-y={-Math.PI / 2} scale={[4, 3, 1]} />
+        {/* thin rim strip behind the food → bright edges */}
+        <Lightformer form="rect" intensity={1.2} color="#ffffff" position={[0, 2.5, -6]} scale={[8, 0.6, 1]} />
+      </Environment>
+
+      <hemisphereLight args={['#fff6e6', '#8a7a66', 0.45]} />
       <directionalLight
+        key={shadowSize}
         position={[4, 7, 5]}
-        intensity={2.2}
+        intensity={2.0}
         color="#fff1dc"
         castShadow
         // shadow map = a depth picture taken from the light; bigger = sharper but slower
-        shadow-mapSize={[1024, 1024]}
-        shadow-camera-left={-4}
-        shadow-camera-right={4}
+        shadow-mapSize={[shadowSize, shadowSize]}
+        shadow-camera-left={-5}
+        shadow-camera-right={5}
         shadow-camera-top={6}
         shadow-camera-bottom={-4}
         shadow-bias={-0.0004}
         shadow-normalBias={0.02}
         shadow-radius={6}
       />
-      <directionalLight position={[-5, 3, -4]} intensity={0.9} color="#ffd9b0" />
     </>
   );
 }

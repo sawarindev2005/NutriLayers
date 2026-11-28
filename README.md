@@ -7,7 +7,7 @@
 
 > ⚠ ค่าโภชนาการเป็นค่าประมาณเพื่อการศึกษาเท่านั้น ไม่ใช่คำแนะนำทางการแพทย์
 
-โมเดล 3D ทุกชิ้น (รวมทั้งฉากครัว) สร้างด้วยโค้ด (procedural) จากรูปทรงพื้นฐาน เช่น cylinder, sphere, torus, box, lathe และ extrude ส่วน texture ผิวอาหาร (เปลือกขนมปัง รอยย่าง หินอ่อน ลายไม้ กระเบื้อง) ก็วาดด้วยโค้ดเช่นกัน **ไม่มีไฟล์โมเดลหรือไฟล์ภาพจากอินเทอร์เน็ต**
+โมเดล 3D ทุกชิ้น (รวมทั้งฉากครัว) สร้างด้วยโค้ด (procedural) จากรูปทรงพื้นฐาน เช่น cylinder, sphere, torus, box, lathe และ extrude ส่วน texture ผิวอาหาร (เปลือกขนมปัง รอยย่าง หินอ่อน ลายไม้ กระเบื้องหิน วิวนอกหน้าต่าง) ก็วาดด้วยโค้ดเช่นกัน ไอคอนทั้งหมดใช้ [Phosphor Icons](https://phosphoricons.com) ที่ติดตั้งผ่าน npm **ไม่มีไฟล์โมเดลหรือไฟล์ภาพจากอินเทอร์เน็ต**
 
 ---
 
@@ -34,8 +34,11 @@ npm run dev      # เปิด http://localhost:5173
 - **นิ้ว:** ปัดเพื่อหมุน, จีบนิ้วเพื่อซูม, แตะชิ้นส่วนเพื่อเลือก
 - **คีย์บอร์ด:** กด `Tab` ไปที่รายการส่วนประกอบแล้วกด `Enter` เพื่อเลือก (ได้ผลเหมือนคลิกในโมเดล 3D), กด `E` เพื่อแยก/ประกอบ, กด `Esc` เพื่อยกเลิกการเลือก
 - **ปุ่ม − / +:** ปรับปริมาณของแต่ละส่วนประกอบ โมเดล 3D และค่ารวมจะเปลี่ยนตามทันที
-- **ปุ่ม 🍽 / 📚 บนแถบด้านบน:** สลับระหว่างหน้า "เมนู 3D" กับ "หมวดโภชนาการ" ที่อยู่ของหน้าจะแสดงใน URL เช่น `#catalog/protein/salmon` ปุ่ม Back ของเบราว์เซอร์จึงใช้ได้ และส่งลิงก์ให้คนอื่นเปิดตรงหน้านั้นได้
-- **ปุ่ม 👨‍🍳 ฉากครัว:** เปิด/ปิดฉากครัวด้านหลัง ถ้าเครื่องช้าให้ปิด ค่าที่เลือกจะถูกจำไว้
+- **แถบด้านบน (แถวเดียว)** มี 4 ส่วน
+  - **โลโก้**
+  - **สวิตช์ [3D | หมวดโภชนาการ]** สลับหน้า ที่อยู่ของหน้าแสดงใน URL เช่น `#catalog/protein/salmon` ปุ่ม Back ของเบราว์เซอร์จึงใช้ได้ และส่งลิงก์ให้คนอื่นเปิดตรงหน้านั้นได้
+  - **ปุ่มเลือกเมนู (dropdown)** ใช้ลูกศรขึ้น/ลง, Enter และ Esc ได้
+  - **ปุ่ม ⚙ ตั้งค่า** สำหรับเปิด/ปิดฉากครัว (ถ้าเครื่องช้าให้ปิด ค่าที่เลือกจะถูกจำไว้) เปลี่ยนภาษา และดูคีย์ลัด
 - **ทดสอบหน้า fallback:** เปิด `http://localhost:5173/?nowebgl` จะเห็นหน้าที่แสดงตอนเครื่องไม่รองรับ WebGL
 
 ---
@@ -51,7 +54,7 @@ src/
       Lights.tsx             #   ไฟ (สร้างในโค้ดทั้งหมด ไม่ใช้ไฟล์ HDR)
       CameraRig.tsx          #   ขยับกล้องเมื่อแยกชั้นหรือเลือกชิ้นส่วน
       CanvasErrorBoundary.tsx, WebGLFallback.tsx
-      kitchen/               #   ฉากครัว: เคาน์เตอร์หินอ่อน, เขียง, ผนังกระเบื้อง, หน้าต่าง, ชั้นวาง, ราวแขวนกระทะ...
+      kitchen/               #   ฉากครัวโทนขาว-เทา: ท็อปหินอ่อน, เขียง, ผนังกระเบื้องหิน, หน้าต่างยาว, ตู้แขวน, เครื่องดูดควัน, ตู้เย็น
     catalog/                 # หน้า "หมวดโภชนาการ": CatalogView, CatalogCard, CatalogDetail, CatalogModelCanvas
     foods/
       FoodModel.tsx          #   วาดเมนูจากข้อมูล (ไม่รู้ว่าเป็นอาหารอะไร)
@@ -61,7 +64,7 @@ src/
         shared/              #   FoodMaterial (glow/จาง), Plate, Bowl, Sauce, ScatterInstances...
         burger/ pizza/ kaprao/ salad/
       catalog/               #   โมเดล 3D ของอาหารในหมวดโภชนาการ + catalogRegistry.ts
-    ui/                      # แผงข้อมูล, ปุ่ม, กราฟ (SVG), สลับภาษา, bottom sheet
+    ui/                      # TopBar (FoodSelect, SettingsMenu, ViewSwitch), แผงข้อมูล, กราฟ (SVG), bottom sheet
   data/foods/*.json          # ข้อมูลเมนู 1 ไฟล์ต่อ 1 เมนู
   data/catalog/*.json        # ข้อมูลหมวดโภชนาการ 1 ไฟล์ต่อ 1 หมวด
   lib/
@@ -72,6 +75,7 @@ src/
     validateFood.ts          # ตรวจไฟล์ JSON ว่ากรอกครบถูกต้อง
     catalogRepository.ts, validateCatalog.ts   # เหมือนกันแต่ใช้กับหมวดโภชนาการ
     proceduralTextures.ts    # วาด texture ด้วย Canvas 2D (noise) → map + bumpMap
+    icons.tsx                # ชื่อไอคอนใน JSON → component ของ Phosphor
     useHashRoute.ts          # sync หน้าปัจจุบันกับ URL (#catalog/...)
     dailyValues.ts, i18n.ts, macros.ts, hooks.ts, webgl.ts, random.ts
   store/useAppStore.ts       # state กลาง (zustand)
@@ -91,6 +95,25 @@ src/
 
 ---
 
+## ธีมสีและไอคอน
+
+**สี** ถูกกำหนดเป็น token ใน `src/index.css` แล้ว Tailwind จะสร้าง class ให้อัตโนมัติ เช่น `bg-base` หรือ `text-ink`
+
+| token | สี | ใช้กับ |
+|---|---|---|
+| `base` | `#f3f4f5` | พื้นหลังหน้าเว็บ |
+| `mist` | `#e7e9ec` | พื้นเทาอ่อน (ชิป, แถบ progress, กล่องไอคอน) |
+| `paper` | `#ffffff` | การ์ด / แผง |
+| `line` | `#dfe2e6` | เส้นขอบ |
+| `ink` | `#1f2326` | ตัวอักษรหลัก + ปุ่มหลัก (ดำถ่าน) |
+| `ink-soft` | `#5b6168` | ตัวอักษรรอง (contrast ≥ 5.1:1) |
+| `alert` | `#b42318` | คำเตือน (เกิน 100% DV, ข้อมูลยังไม่ยืนยัน) |
+| `protein` / `carbs` / `fat` | `#d4573b` / `#e2a32c` / `#3f7fb8` | สีประจำสารอาหาร (ผ่านการตรวจตาบอดสี) |
+
+**ไอคอน:** ไฟล์ JSON อ้างถึงไอคอนด้วยชื่อ เช่น `"icon": "Hamburger"` แล้ว `src/lib/icons.tsx` จะแปลงชื่อเป็น component ของ Phosphor ถ้าจะใช้ไอคอนใหม่ ให้ import แล้วเพิ่มชื่อลงใน `ICONS` (ดูชื่อไอคอนได้ที่ phosphoricons.com) ส่วน `npm test` จะเช็คให้ว่าทุกชื่อใน JSON มีอยู่จริง
+
+---
+
 ## วิธีเพิ่มอาหารในหมวดโภชนาการ
 
 1. หา FDC ID ใน [USDA FoodData Central](https://fdc.nal.usda.gov/) (SR Legacy)
@@ -100,7 +123,7 @@ src/
    {
      "id": "mango",                                  // ห้ามซ้ำกับรายการอื่นทุกหมวด
      "name": { "th": "มะม่วงสุก", "en": "Mango" },
-     "emoji": "🥭",
+     "icon": "OrangeSlice",                          // ชื่อไอคอน (ต้องเพิ่มใน src/lib/icons.tsx ด้วย)
      "model": "Mango",                               // ชื่อโมเดลใน catalogRegistry.ts
      "serving": { "name": { "th": "1 ถ้วย", "en": "1 cup" }, "grams": 165 },
      "per100g": { "kcal": 60, "protein": 0.82, "carbs": 14.98, "fat": 0.38, "sugar": 13.66, "fiber": 1.6, "sodiumMg": 1 },
@@ -129,7 +152,7 @@ src/
 {
   "id": "sandwich",
   "order": 5,                       // ลำดับในแถบเมนู
-  "emoji": "🥪",
+  "icon": "Bread",                  // ชื่อไอคอนใน src/lib/icons.tsx
   "name": { "th": "แซนด์วิชแฮมชีส", "en": "Ham & cheese sandwich" },
   "description": { "th": "...", "en": "..." },
   "base": { "part": "Plate", "thickness": 0.12 },   // ไม่ใส่ก็ได้
@@ -328,6 +351,6 @@ export function BreadSlice({ height }: PartProps) {
 
 ## Tech stack
 
-React 19 + Vite + TypeScript · three.js ผ่าน @react-three/fiber และ @react-three/drei · @react-spring/three (animation แยก/ประกอบ) · zustand · Tailwind CSS v4 · Vitest · ฟอนต์ IBM Plex Sans Thai (ติดตั้งผ่าน npm จึงทำงานแบบ offline ได้)
+React 19 + Vite + TypeScript · three.js ผ่าน @react-three/fiber และ @react-three/drei · @react-spring/three (animation แยก/ประกอบ) · zustand · Tailwind CSS v4 · Phosphor Icons · Vitest · ฟอนต์ IBM Plex Sans Thai (ติดตั้งผ่าน npm จึงทำงานแบบ offline ได้)
 
 **Accessibility:** ใช้งานด้วยคีย์บอร์ดได้ครบ, มี focus ring ชัดเจน, ปุ่มกดใหญ่อย่างน้อย 44px, รองรับ `prefers-reduced-motion` (ปิด animation ทั้งหมด), ประกาศชิ้นที่เลือกให้ screen reader, ตั้ง `<html lang>` ตามภาษา, กราฟมีป้ายตัวเลขและไอคอนกำกับ (ไม่สื่อด้วยสีอย่างเดียว) และสีของ macro ผ่านการตรวจสำหรับผู้ที่มีภาวะตาบอดสี

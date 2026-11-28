@@ -1,14 +1,17 @@
 import { BackWall } from './BackWall';
 import { Countertop } from './Countertop';
-import { HerbPot, KnifeBlock, OilAndMill } from './CounterProps';
-import { PotRail, Shelf } from './ShelfAndPots';
+import { HerbPot, KnifeBlock, StoveCorner } from './CounterProps';
+import { Fridge } from './Fridge';
+import { UpperCabinets } from './UpperCabinets';
 
 /**
- * The chef's-kitchen backdrop. Everything is built from basic shapes + procedural textures.
+ * Modern white & grey kitchen backdrop (white marble counter, grey stone-tile wall,
+ * long garden window, grey shaker wall cabinets, black hood, stainless fridge).
+ * Everything is built from basic shapes + procedural textures.
  *
  * Tricks that keep the FOOD the star:
- *  - fog (set in FoodCanvas) softly fades the far wall into the cream background colour
- *  - background props are matte and muted; the food is glossier and more saturated
+ *  - fog (set in FoodCanvas) softly fades the far wall into the light-grey background
+ *  - the room is neutral grey/white; the food is the only strongly coloured thing
  *  - only objects near the food cast shadows
  *
  * `detailed = false` (phones) drops the smaller props to save GPU time.
@@ -19,13 +22,13 @@ export function KitchenScene({ detailed }: { detailed: boolean }) {
     <group>
       <Countertop />
       <BackWall detailed={detailed} />
+      <UpperCabinets />
       <HerbPot />
       {detailed && (
         <>
-          <Shelf />
-          <PotRail />
+          <StoveCorner />
           <KnifeBlock />
-          <OilAndMill />
+          <Fridge />
         </>
       )}
     </group>

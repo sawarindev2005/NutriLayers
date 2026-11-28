@@ -1,45 +1,54 @@
+import { useMemo } from 'react';
+import { getFoodTexture } from '../../../lib/proceduralTextures';
 import { KitchenMaterial } from './KitchenMaterial';
 import { COUNTER_TOP } from './Countertop';
 
-export const WALL_Z = -16;
+export const WALL_Z = -13;
+
+/** the long window: centre height above the counter and size */
+// sits low, just above the counter (like the reference photo), so it shows up behind the food
+export const WINDOW = { y: COUNTER_TOP + 2.8, width: 22, height: 3.4 };
 
 /**
- * Back wall with white subway tiles, a bright window on the left
- * (an EMISSIVE plane = it glows by itself, it is not a real light) and a stainless range hood.
+ * Back wall in the style of a modern white & grey kitchen:
+ *  - large-format grey stone tiles
+ *  - a long, low horizontal window with a garden view (a picture drawn in code, shown "unlit"
+ *    with MeshBasicMaterial so it looks bright like daylight)
+ *  - a black angled range hood on the left
  */
 export function BackWall({ detailed }: { detailed: boolean }) {
+  const view = useMemo(() => getFoodTexture('windowView').map, []);
+  const frame = '#2b2e31';
+  const { y, width, height } = WINDOW;
+
   return (
     <group>
-      {/* tiled wall: 70 wide × 26 tall */}
+      {/* stone-tiled wall: 80 wide × 26 tall; each texture repeat = 12 × 12 units (2 × 4 tiles) */}
       <mesh position={[0, COUNTER_TOP + 13, WALL_Z]} receiveShadow>
         <planeGeometry args={[80, 26]} />
-        <KitchenMaterial color="#f7f4ee" roughness={0.3} texture="tiles" repeat={[6.6, 2.2]} bumpScale={0.6} />
+        <KitchenMaterial color="#b9bcbf" roughness={0.55} texture="stoneTiles" repeat={[6.67, 2.17]} bumpScale={0.5} />
       </mesh>
 
-      {/* window: glowing panes + white frame and mullions */}
-      <group position={[-12, COUNTER_TOP + 10.5, WALL_Z + 0.05]}>
+      {/* long window */}
+      <group position={[0, y, WALL_Z + 0.05]}>
         <mesh>
-          <planeGeometry args={[10, 8]} />
-          <KitchenMaterial color="#fffaf0" emissive="#fff4dc" emissiveIntensity={1.6} roughness={1} />
+          <planeGeometry args={[width, height]} />
+          <meshBasicMaterial map={view} />
         </mesh>
+        {/* thin dark aluminium frame */}
         {[
-          [0, 4.1, 10.6, 0.4],
-          [0, -4.1, 10.6, 0.4],
-          [-5.1, 0, 0.4, 8.6],
-          [5.1, 0, 0.4, 8.6],
-          [0, 0, 0.25, 8],
-          [0, 0, 10, 0.25],
-        ].map(([x, y, w, h], i) => (
-          <mesh key={i} position={[x, y, 0.15]}>
-            <boxGeometry args={[w, h, 0.3]} />
-            <KitchenMaterial color="#f2ede4" roughness={0.5} />
+          [0, height / 2 + 0.1, width + 0.4, 0.2],
+          [0, -height / 2 - 0.1, width + 0.4, 0.2],
+          [-width / 2 - 0.1, 0, 0.2, height + 0.4],
+          [width / 2 + 0.1, 0, 0.2, height + 0.4],
+          [-width / 6, 0, 0.12, height],
+          [width / 6, 0, 0.12, height],
+        ].map(([x, yy, w, h], i) => (
+          <mesh key={i} position={[x, yy, 0.08]}>
+            <boxGeometry args={[w, h, 0.16]} />
+            <KitchenMaterial color={frame} roughness={0.4} metalness={0.4} />
           </mesh>
         ))}
-        {/* window sill */}
-        <mesh position={[0, -4.5, 0.5]}>
-          <boxGeometry args={[11.4, 0.3, 1.1]} />
-          <KitchenMaterial color="#efe9df" roughness={0.5} />
-        </mesh>
       </group>
 
       {detailed && <RangeHood />}
@@ -47,22 +56,19 @@ export function BackWall({ detailed }: { detailed: boolean }) {
   );
 }
 
-/** Stainless-steel range hood: a sloped box (trapezoid via a 4-sided cylinder) + chimney */
+/** Black glass angled range hood (left side), hanging under the cabinets. */
 function RangeHood() {
   return (
-    <group position={[2, COUNTER_TOP + 15, WALL_Z + 2.2]}>
-      {/* CylinderGeometry with 4 radial segments = a pyramid-like box; rotate 45° so faces point forward */}
-      <mesh rotation-y={Math.PI / 4} castShadow>
-        <cylinderGeometry args={[2.4, 4.6, 2.6, 4, 1]} />
-        <KitchenMaterial color="#d9dcdf" metalness={0.9} roughness={0.32} texture="steel" repeat={[1, 2]} bumpScale={0.1} />
+    <group position={[-17, COUNTER_TOP + 7.2, WALL_Z + 1.9]}>
+      {/* slanted glass front: a thin box tilted towards the wall */}
+      <mesh rotation-x={-0.75} castShadow>
+        <boxGeometry args={[7, 3.6, 0.18]} />
+        <meshStandardMaterial color="#121416" roughness={0.12} metalness={0.3} />
       </mesh>
-      <mesh position={[0, -1.5, 0]}>
-        <boxGeometry args={[6.6, 0.4, 4.4]} />
-        <KitchenMaterial color="#cfd3d6" metalness={0.9} roughness={0.28} texture="steel" bumpScale={0.1} />
-      </mesh>
-      <mesh position={[0, 4, -0.6]}>
-        <boxGeometry args={[2.6, 6, 2.2]} />
-        <KitchenMaterial color="#d6d9dc" metalness={0.9} roughness={0.35} texture="steel" repeat={[1, 3]} bumpScale={0.1} />
+      {/* body behind the glass */}
+      <mesh position={[0, 0.7, -0.9]}>
+        <boxGeometry args={[6.8, 1.6, 1.6]} />
+        <meshStandardMaterial color="#1b1d1f" roughness={0.4} metalness={0.5} />
       </mesh>
     </group>
   );

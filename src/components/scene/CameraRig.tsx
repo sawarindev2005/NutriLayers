@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useThree } from '@react-three/fiber';
 import type { CameraControls } from '@react-three/drei';
+import * as THREE from 'three';
 import { usePrefersReducedMotion } from '../../lib/hooks';
 import { useAppStore, useCurrentFood, useFoodLayout } from '../../store/useAppStore';
 
@@ -46,6 +47,16 @@ export function CameraRig() {
     controls.moveTo(0, targetY, 0, animate);
     controls.dollyTo(distance, animate);
   }, [controls, layout, exploded, selectedId, food.cameraDistance, reducedMotion, size.width, size.height]);
+
+  // Viewing angle. With the kitchen on we shoot low, like food photography (~15° above the
+  // counter), so the window and wall show up behind the dish. Only re-applied when the menu
+  // or the backdrop changes, so it never fights the user's own orbiting.
+  const kitchen = useAppStore((s) => s.kitchen);
+  useEffect(() => {
+    if (!controls) return;
+    const polar = kitchen ? THREE.MathUtils.degToRad(75) : THREE.MathUtils.degToRad(64); // 0° = straight down
+    controls.rotatePolarTo(polar, !reducedMotion);
+  }, [controls, kitchen, food.id, reducedMotion]);
 
   return null;
 }

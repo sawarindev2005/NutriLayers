@@ -15,7 +15,7 @@ export function Countertop() {
       {/* marble counter: wide and deep so the camera never sees its edges */}
       <mesh position={[0, COUNTER_TOP - 0.6, 0]} receiveShadow>
         <boxGeometry args={[80, 1.2, 32]} />
-        <KitchenMaterial color="#f3f0ea" roughness={0.22} texture="marble" repeat={[5, 2]} bumpScale={0.2} />
+        <KitchenMaterial color="#f5f6f6" roughness={0.2} texture="marble" repeat={[5, 2]} bumpScale={0.15} />
       </mesh>
 
       {/* cutting board (end-grain look) */}

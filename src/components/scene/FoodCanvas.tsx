@@ -52,13 +52,15 @@ export default function FoodCanvas({ onReady }: { onReady?: () => void }) {
       {kitchen && (
         <>
           {/* FOG: far things fade into this colour → depth + the food stands out */}
-          <fog attach="fog" args={['#efe3cf', 14, 42]} />
+          <fog attach="fog" args={['#eef0f2', 16, 46]} />
           <KitchenScene detailed={isDesktop} />
         </>
       )}
 
       {/* soft blurred shadow right under the food (computed in real time, no image files) */}
-      <ContactShadows position-y={0.002} opacity={kitchen ? 0.55 : 0.45} scale={kitchen ? 7 : 9} blur={2.4} far={4} resolution={512} color="#4a2f16" />
+      {/* keep these props CONSTANT: changing scale/resolution makes drei build new render
+          targets and a new plane without freeing the old ones (a GPU memory leak) */}
+      <ContactShadows position-y={0.002} opacity={0.5} scale={8} blur={2.4} far={4} resolution={512} color="#262a2e" />
 
       {/* mouse / touch: drag = rotate, wheel / pinch = zoom, right-drag / two fingers = pan */}
       <CameraControls

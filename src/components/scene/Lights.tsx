@@ -18,22 +18,22 @@ export function Lights() {
   return (
     <>
       <Environment resolution={256} frames={1} environmentIntensity={0.75}>
-        {/* big warm softbox above the counter */}
-        <Lightformer form="rect" intensity={2.2} color="#fff1dc" position={[0, 6, 2]} rotation-x={Math.PI / 2} scale={[8, 4, 1]} />
+        {/* big soft daylight panel above the counter */}
+        <Lightformer form="rect" intensity={2.2} color="#ffffff" position={[0, 6, 2]} rotation-x={Math.PI / 2} scale={[8, 4, 1]} />
         {/* kitchen window on the left: cooler daylight */}
         <Lightformer form="rect" intensity={1.6} color="#e9f2ff" position={[-6, 3, 1]} rotation-y={Math.PI / 2} scale={[4, 3, 1]} />
-        {/* warm bounce from the right (wood cabinets) */}
-        <Lightformer form="rect" intensity={0.8} color="#ffcf9a" position={[6, 2, -1]} rotation-y={-Math.PI / 2} scale={[4, 3, 1]} />
+        {/* soft bounce from the right (light walls) */}
+        <Lightformer form="rect" intensity={0.8} color="#f4f6f8" position={[6, 2, -1]} rotation-y={-Math.PI / 2} scale={[4, 3, 1]} />
         {/* thin rim strip behind the food → bright edges */}
         <Lightformer form="rect" intensity={1.2} color="#ffffff" position={[0, 2.5, -6]} scale={[8, 0.6, 1]} />
       </Environment>
 
-      <hemisphereLight args={['#fff6e6', '#8a7a66', 0.45]} />
+      <hemisphereLight args={['#f6f9ff', '#8c9096', 0.45]} />
       <directionalLight
         key={shadowSize}
         position={[4, 7, 5]}
         intensity={2.0}
-        color="#fff1dc"
+        color="#fffaf2"
         castShadow
         // shadow map = a depth picture taken from the light; bigger = sharper but slower
         shadow-mapSize={[shadowSize, shadowSize]}

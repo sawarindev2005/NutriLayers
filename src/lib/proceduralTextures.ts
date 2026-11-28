@@ -31,7 +31,9 @@ export type TextureName =
   | 'wood'
   | 'tiles'
   | 'steel'
-  | 'salmon';
+  | 'salmon'
+  | 'stoneTiles'
+  | 'windowView';
 
 export interface TexturePair {
   map: THREE.Texture;
@@ -166,8 +168,8 @@ function painterFor(name: TextureName): { size: number; paint: Painter } {
         size: 512,
         paint: (u, v) => {
           const t = Math.abs(Math.sin((u * 3 + v * 1.5 + n(u, v) * 4) * Math.PI));
-          const vein = Math.pow(1 - t, 6);
-          const c = 1 - vein * 0.35 - n(u, v) * 0.04;
+          const vein = Math.pow(1 - t, 7);
+          const c = 1 - vein * 0.22 - n(u, v) * 0.03; // thin, light-grey veins (cool white marble)
           return [c, c, c * 1.0, 0.5 - vein * 0.5];
         },
       };
@@ -199,6 +201,48 @@ function painterFor(name: TextureName): { size: number; paint: Painter } {
           const bevel = 1 - Math.pow(1 - Math.min(1, Math.min(x, 1 - x) * 8, Math.min(y, 1 - y) * 4), 2);
           const c = mix(0.97 + n(u, v) * 0.03, 0.62, grout);
           return [c, c, c * 0.98, bevel * (1 - grout)];
+        },
+      };
+    }
+    case 'stoneTiles': {
+      // large-format grey stone tiles (2:1), thin grout, soft cloudy stone pattern.
+      // 2 columns × 4 rows per texture → each tile is twice as wide as it is tall
+      const n = makeFbm(141, 3, 5);
+      const fine = makeFbm(142, 24, 2);
+      return {
+        size: 512,
+        paint: (u, v) => {
+          const x = (u * 2) % 1;
+          const y = (v * 4) % 1;
+          const grout = Math.max(step(0.012, 0.004, Math.min(x, 1 - x)), step(0.024, 0.008, Math.min(y, 1 - y)));
+          const tile = Math.floor(u * 2) + Math.floor(v * 4) * 2; // each tile a slightly different shade
+          const shade = 0.93 + ((tile * 37) % 7) * 0.01;
+          const c = mix(shade - n(u, v) * 0.08 - fine(u, v) * 0.03, 0.72, grout);
+          return [c, c, c * 1.01, (1 - grout) * (0.6 + fine(u, v) * 0.4)];
+        },
+      };
+    }
+    case 'windowView': {
+      // what you see through the kitchen window: pale sky + a row of soft green trees.
+      // Holds REAL colours (use with a white, unlit material).
+      const crowns = makeFbm(151, 6, 4);
+      const leaves = makeFbm(152, 30, 2);
+      return {
+        size: 512,
+        paint: (u, v) => {
+          // v = 0 is the BOTTOM of the window in three.js UVs, but canvas rows go top→bottom,
+          // so here v = 0 is the TOP (sky) and v = 1 the bottom (garden)
+          const sky: [number, number, number] = [mix(0.8, 0.94, v), mix(0.88, 0.96, v), mix(0.97, 0.98, v)];
+          const treeLine = 0.35 + crowns(u, 0.2) * 0.35; // wavy top edge of the tree crowns
+          const isTree = step(treeLine - 0.03, treeLine + 0.03, v);
+          const g = 0.35 + leaves(u, v) * 0.35 + crowns(u, v) * 0.15;
+          const tree: [number, number, number] = [g * 0.55, g * 0.85, g * 0.45];
+          const lawn = step(0.86, 0.9, v);
+          const lawnCol: [number, number, number] = [0.55, 0.72, 0.4];
+          const r = mix(mix(sky[0], tree[0], isTree), lawnCol[0], lawn);
+          const gg = mix(mix(sky[1], tree[1], isTree), lawnCol[1], lawn);
+          const b = mix(mix(sky[2], tree[2], isTree), lawnCol[2], lawn);
+          return [r, gg, b, 0.5];
         },
       };
     }

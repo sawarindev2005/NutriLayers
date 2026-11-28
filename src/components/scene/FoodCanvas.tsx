@@ -3,9 +3,14 @@ import { Canvas } from '@react-three/fiber';
 import { CameraControls, ContactShadows } from '@react-three/drei';
 import * as THREE from 'three';
 import { FoodModel } from '../foods/FoodModel';
+import { useMediaQuery } from '../../lib/hooks';
 import { useAppStore } from '../../store/useAppStore';
 import { Lights } from './Lights';
 import { CameraRig } from './CameraRig';
+import { KitchenScene } from './kitchen/KitchenScene';
+
+/** how far left/right the camera may orbit when the kitchen is shown (so you never see behind the set) */
+const KITCHEN_AZIMUTH = (75 * Math.PI) / 180;
 
 /**
  * The 3D viewport.
@@ -16,6 +21,8 @@ import { CameraRig } from './CameraRig';
  */
 export default function FoodCanvas({ onReady }: { onReady?: () => void }) {
   const select = useAppStore((s) => s.select);
+  const kitchen = useAppStore((s) => s.kitchen);
+  const isDesktop = useMediaQuery('(min-width: 1024px)');
   // remember where the pointer went down, to tell a click from a camera drag
   const downAt = useRef<[number, number]>([0, 0]);
 
@@ -23,7 +30,7 @@ export default function FoodCanvas({ onReady }: { onReady?: () => void }) {
     <Canvas
       shadows={{ type: THREE.PCFShadowMap }}
       dpr={[1, 2]} // render at up to 2× pixel density (sharp on retina, capped for speed)
-      camera={{ position: [4.2, 3.2, 5.2], fov: 35, near: 0.1, far: 100 }}
+      camera={{ position: [4.2, 3.2, 5.2], fov: 35, near: 0.1, far: 120 }}
       gl={{ antialias: true, alpha: true }} // alpha: transparent → the CSS gradient shows behind
       onCreated={({ gl }) => {
         // dev only: lets you type `__NUTRI_GL__.info.memory` in the browser console
@@ -42,16 +49,26 @@ export default function FoodCanvas({ onReady }: { onReady?: () => void }) {
       <Lights />
       <FoodModel />
 
-      {/* soft blurred shadow on an invisible floor (computed in real time, no image files) */}
-      <ContactShadows position-y={-0.001} opacity={0.45} scale={9} blur={2.6} far={4} resolution={512} color="#5a3b1c" />
+      {kitchen && (
+        <>
+          {/* FOG: far things fade into this colour → depth + the food stands out */}
+          <fog attach="fog" args={['#efe3cf', 14, 42]} />
+          <KitchenScene detailed={isDesktop} />
+        </>
+      )}
+
+      {/* soft blurred shadow right under the food (computed in real time, no image files) */}
+      <ContactShadows position-y={0.002} opacity={kitchen ? 0.55 : 0.45} scale={kitchen ? 7 : 9} blur={2.4} far={4} resolution={512} color="#4a2f16" />
 
       {/* mouse / touch: drag = rotate, wheel / pinch = zoom, right-drag / two fingers = pan */}
       <CameraControls
         makeDefault
         smoothTime={0.45}
         minDistance={2.5}
-        maxDistance={16}
-        maxPolarAngle={Math.PI * 0.49}
+        maxDistance={kitchen ? 13 : 16}
+        maxPolarAngle={Math.PI * (kitchen ? 0.45 : 0.49)}
+        minAzimuthAngle={kitchen ? -KITCHEN_AZIMUTH : -Infinity}
+        maxAzimuthAngle={kitchen ? KITCHEN_AZIMUTH : Infinity}
       />
       <CameraRig />
     </Canvas>

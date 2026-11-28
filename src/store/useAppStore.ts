@@ -20,9 +20,12 @@ interface AppState {
   lang: Lang;
   /** mobile only: is the bottom sheet expanded? */
   sheetOpen: boolean;
+  /** show the 3D chef's-kitchen backdrop (false = plain gradient) */
+  kitchen: boolean;
 
   selectFood: (foodId: string) => void;
   setSheetOpen: (open: boolean) => void;
+  setKitchen: (on: boolean) => void;
   setUnits: (ingredientId: string, units: number) => void;
   resetUnits: () => void;
   toggleExploded: () => void;
@@ -46,6 +49,9 @@ export const useAppStore = create<AppState>()(
       hoveredId: null,
       lang: 'th',
       sheetOpen: false,
+      kitchen: true,
+
+      setKitchen: (kitchen) => set({ kitchen }),
 
       setSheetOpen: (sheetOpen) => set({ sheetOpen }),
       selectFood: (foodId) => {
@@ -72,8 +78,8 @@ export const useAppStore = create<AppState>()(
     }),
     {
       name: 'nutrilayers',
-      // only remember the language between visits
-      partialize: (s) => ({ lang: s.lang }),
+      // only remember these between visits
+      partialize: (s) => ({ lang: s.lang, kitchen: s.kitchen }),
     },
   ),
 );

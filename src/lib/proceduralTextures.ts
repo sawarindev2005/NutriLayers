@@ -178,7 +178,7 @@ function painterFor(name: TextureName): { size: number; paint: Painter } {
         size: 512,
         paint: (u, v) => {
           const ring = (Math.sin((v * 22 + n(u * 0.3, v) * 6) * Math.PI) + 1) / 2;
-          const c = 0.72 + ring * 0.2 + n(u, v) * 0.08;
+          const c = 0.8 + ring * 0.12 + n(u, v) * 0.08;
           return [c, c * 0.97, c * 0.93, ring];
         },
       };

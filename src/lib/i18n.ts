@@ -63,6 +63,7 @@ const dict = {
     en: 'Shortcuts: E = explode/assemble, Esc = clear selection',
   },
   grams: { th: 'กรัม', en: 'g' },
+  kitchenScene: { th: 'ฉากครัว', en: 'Kitchen' },
 } satisfies Record<string, LocalizedText>;
 
 export type TranslationKey = keyof typeof dict;

@@ -12,6 +12,7 @@ import { LoadingOverlay } from './components/ui/LoadingOverlay';
 import { MobileSheet, SHEET_OPEN, SHEET_PEEK } from './components/ui/MobileSheet';
 import { NutritionPanel } from './components/ui/NutritionPanel';
 import { PartList } from './components/ui/PartList';
+import { SceneToggle } from './components/ui/SceneToggle';
 import { SelectionAnnouncer } from './components/ui/SelectionAnnouncer';
 import { TotalSummary } from './components/ui/TotalSummary';
 
@@ -44,7 +45,7 @@ export default function App() {
 
   const header = (
     <header className="pointer-events-none absolute inset-x-0 top-0 z-30 flex flex-wrap items-start gap-x-4 gap-y-2 p-3 lg:flex-nowrap lg:p-4">
-      <div className="mr-auto shrink-0 lg:mr-0">
+      <div className="mr-auto shrink-0 rounded-2xl bg-paper/80 px-3 py-1.5 shadow-sm backdrop-blur lg:mr-0">
         <h1 className="text-xl font-bold text-ink lg:text-2xl">
           Nutri<span className="text-orange-deep">Layers</span>
         </h1>
@@ -53,7 +54,10 @@ export default function App() {
       <div className="order-last flex w-full min-w-0 justify-center lg:order-none lg:w-auto lg:flex-1">
         <FoodPicker />
       </div>
-      <LanguageSwitch />
+      <div className="flex gap-2">
+        {webgl && <SceneToggle />}
+        <LanguageSwitch />
+      </div>
     </header>
   );
 
@@ -109,7 +113,7 @@ export default function App() {
           <div className="pointer-events-none absolute inset-x-0 bottom-6 z-10 flex justify-center">
             <ExplodeButton />
           </div>
-          <Disclaimer className="absolute bottom-3 left-4 z-10 w-[22rem]" />
+          <Disclaimer className="absolute bottom-3 left-4 z-10 w-[22rem] rounded-xl bg-paper/85 px-3 py-1.5 backdrop-blur" />
         </>
       ) : (
         <MobileSheet />

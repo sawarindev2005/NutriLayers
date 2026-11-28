@@ -4,6 +4,7 @@ import { useAppStore } from './store/useAppStore';
 import { ExplodeButton } from './components/ui/ExplodeButton';
 import { NutritionPanel } from './components/ui/NutritionPanel';
 import { PartList } from './components/ui/PartList';
+import { TotalSummary } from './components/ui/TotalSummary';
 
 // The 3D code (three.js) is big, so it is loaded as a separate chunk.
 const FoodCanvas = lazy(() => import('./components/scene/FoodCanvas'));
@@ -43,11 +44,13 @@ export default function App() {
         <p className="text-sm text-ink-soft">{t('appTagline')}</p>
       </header>
 
-      <aside className="absolute bottom-24 left-4 top-24 z-10 w-72 overflow-y-auto rounded-3xl bg-paper/85 p-4 shadow-xl backdrop-blur">
+      <aside className="absolute bottom-24 left-4 top-24 z-10 w-80 overflow-y-auto rounded-3xl bg-paper/85 p-3 shadow-xl backdrop-blur">
         <PartList />
       </aside>
-      <aside className="absolute bottom-24 right-4 top-24 z-10 w-[22rem] overflow-y-auto rounded-3xl bg-paper/90 p-4 shadow-xl backdrop-blur">
+      <aside className="absolute bottom-24 right-4 top-24 z-10 w-[22rem] space-y-4 overflow-y-auto rounded-3xl bg-paper/90 p-4 shadow-xl backdrop-blur">
         <NutritionPanel />
+        <hr className="border-line" />
+        <TotalSummary />
       </aside>
 
       <div className="pointer-events-none absolute inset-x-0 bottom-6 z-10 flex justify-center">

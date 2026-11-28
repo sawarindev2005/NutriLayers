@@ -2,11 +2,12 @@ import { calcNutrition, gramsFor } from '../../lib/calcNutrition';
 import { formatNumber, localize } from '../../lib/i18n';
 import { useT } from '../../lib/hooks';
 import { useAppStore, useCurrentFood } from '../../store/useAppStore';
+import { QuantityStepper } from './QuantityStepper';
 
 /**
  * Ingredient list (top layer first, like looking at the food from above).
  * Each name is a real <button>, so keyboard users can Tab to it and press Enter/Space —
- * exactly the same action as clicking the part in 3D.
+ * exactly the same action as clicking the part in 3D. Next to it: the quantity stepper.
  */
 export function PartList() {
   const t = useT();
@@ -17,14 +18,26 @@ export function PartList() {
   const hoveredId = useAppStore((s) => s.hoveredId);
   const toggleSelect = useAppStore((s) => s.toggleSelect);
   const setHovered = useAppStore((s) => s.setHovered);
+  const resetUnits = useAppStore((s) => s.resetUnits);
 
   const topFirst = [...food.ingredients].reverse();
+  const changed = food.ingredients.some((i) => (units[i.id] ?? i.defaultUnits) !== i.defaultUnits);
 
   return (
     <section aria-labelledby="parts-title">
-      <h2 id="parts-title" className="text-base font-bold text-ink">
-        {t('layers')}
-      </h2>
+      <div className="flex items-baseline justify-between gap-2">
+        <h2 id="parts-title" className="text-base font-bold text-ink">
+          {t('layers')}
+        </h2>
+        <button
+          type="button"
+          onClick={resetUnits}
+          disabled={!changed}
+          className="rounded-full px-2 py-1 text-xs font-semibold text-orange-deep underline-offset-2 hover:underline disabled:invisible"
+        >
+          ↺ {t('reset')}
+        </button>
+      </div>
       <p className="mb-2 text-xs text-ink-soft">{t('layersHint')}</p>
       <ul className="space-y-1.5">
         {topFirst.map((ing) => {
@@ -33,7 +46,12 @@ export function PartList() {
           const selected = selectedId === ing.id;
           const removed = n === 0;
           return (
-            <li key={ing.id}>
+            <li
+              key={ing.id}
+              className={`flex items-center gap-1 rounded-2xl p-1 transition ${
+                selected ? 'bg-ink/[0.06] ring-2 ring-ink' : hoveredId === ing.id ? 'bg-cream-deep' : ''
+              }`}
+            >
               <button
                 type="button"
                 disabled={removed}
@@ -43,19 +61,21 @@ export function PartList() {
                 onMouseLeave={() => setHovered(null)}
                 onFocus={() => setHovered(ing.id)}
                 onBlur={() => setHovered(null)}
-                className={`flex min-h-11 w-full items-center gap-2 rounded-xl px-3 py-2 text-left transition ${
-                  selected
-                    ? 'bg-ink text-cream'
-                    : hoveredId === ing.id
-                      ? 'bg-cream-deep text-ink'
-                      : 'text-ink hover:bg-cream-deep'
-                } disabled:cursor-not-allowed disabled:opacity-60`}
+                className="flex min-h-11 min-w-0 flex-1 flex-col items-start justify-center rounded-xl px-2.5 py-1 text-left hover:bg-cream-deep disabled:cursor-not-allowed disabled:opacity-60"
               >
-                <span className="min-w-0 flex-1 truncate font-medium">{localize(ing.name, lang)}</span>
-                <span className={`tabular text-sm ${selected ? 'text-cream/80' : 'text-ink-soft'}`}>
+                <span className="w-full truncate font-medium text-ink">
+                  {localize(ing.name, lang)}
+                  {!ing.verified && (
+                    <span className="ml-1 text-xs" title={t('unverifiedHint')} aria-label={t('unverified')}>
+                      ⚠
+                    </span>
+                  )}
+                </span>
+                <span className="tabular text-xs text-ink-soft">
                   {removed ? t('removed') : `${formatNumber(kcal, lang, 0)} kcal`}
                 </span>
               </button>
+              <QuantityStepper ingredient={ing} />
             </li>
           );
         })}

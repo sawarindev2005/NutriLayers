@@ -1,10 +1,13 @@
 # 🍔 NutriLayers
 
-เว็บ 3D แบบ interactive: เลือกเมนูอาหาร → หมุนดูโมเดล 3D → กด **แยกส่วนประกอบ** ให้ชั้นต่าง ๆ ลอยแยกออกจากกัน → คลิกแต่ละชั้นเพื่อดูค่าโภชนาการ พร้อมสรุปรวมทั้งจานเทียบกับปริมาณแนะนำต่อวัน
+เว็บ 3D แบบ interactive มี 2 หน้า
+
+1. **เมนู 3D** เลือกเมนูอาหาร → หมุนดูโมเดล 3D บนเคาน์เตอร์ในครัวแนวเชฟ → กด **แยกส่วนประกอบ** ให้ชั้นต่าง ๆ ลอยแยกออกจากกัน → คลิกแต่ละชั้นเพื่อดูค่าโภชนาการ พร้อมสรุปรวมทั้งจานเทียบกับปริมาณแนะนำต่อวัน
+2. **หมวดโภชนาการ** ดูว่าอาหารชนิดไหนให้ คาร์โบไฮเดรต / โปรตีน / ไขมัน / ใยอาหาร (รวม 35 รายการ) เรียงตามสารอาหารได้ สลับดูค่าต่อ 100 กรัมหรือต่อ 1 ที่เสิร์ฟได้ และแตะการ์ดเพื่อดูโมเดล 3D ของอาหารนั้นพร้อมค่าโภชนาการแบบละเอียด
 
 > ⚠ ค่าโภชนาการเป็นค่าประมาณเพื่อการศึกษาเท่านั้น ไม่ใช่คำแนะนำทางการแพทย์
 
-โมเดล 3D ทุกชิ้นสร้างด้วยโค้ด (procedural) จากรูปทรงพื้นฐาน เช่น cylinder, sphere, torus, box และ lathe **ไม่มีไฟล์โมเดลหรือไฟล์ภาพจากอินเทอร์เน็ต**
+โมเดล 3D ทุกชิ้น (รวมทั้งฉากครัว) สร้างด้วยโค้ด (procedural) จากรูปทรงพื้นฐาน เช่น cylinder, sphere, torus, box, lathe และ extrude ส่วน texture ผิวอาหาร (เปลือกขนมปัง รอยย่าง หินอ่อน ลายไม้ กระเบื้อง) ก็วาดด้วยโค้ดเช่นกัน **ไม่มีไฟล์โมเดลหรือไฟล์ภาพจากอินเทอร์เน็ต**
 
 ---
 
@@ -31,6 +34,8 @@ npm run dev      # เปิด http://localhost:5173
 - **นิ้ว:** ปัดเพื่อหมุน, จีบนิ้วเพื่อซูม, แตะชิ้นส่วนเพื่อเลือก
 - **คีย์บอร์ด:** กด `Tab` ไปที่รายการส่วนประกอบแล้วกด `Enter` เพื่อเลือก (ได้ผลเหมือนคลิกในโมเดล 3D), กด `E` เพื่อแยก/ประกอบ, กด `Esc` เพื่อยกเลิกการเลือก
 - **ปุ่ม − / +:** ปรับปริมาณของแต่ละส่วนประกอบ โมเดล 3D และค่ารวมจะเปลี่ยนตามทันที
+- **ปุ่ม 🍽 / 📚 บนแถบด้านบน:** สลับระหว่างหน้า "เมนู 3D" กับ "หมวดโภชนาการ" ที่อยู่ของหน้าจะแสดงใน URL เช่น `#catalog/protein/salmon` ปุ่ม Back ของเบราว์เซอร์จึงใช้ได้ และส่งลิงก์ให้คนอื่นเปิดตรงหน้านั้นได้
+- **ปุ่ม 👨‍🍳 ฉากครัว:** เปิด/ปิดฉากครัวด้านหลัง ถ้าเครื่องช้าให้ปิด ค่าที่เลือกจะถูกจำไว้
 - **ทดสอบหน้า fallback:** เปิด `http://localhost:5173/?nowebgl` จะเห็นหน้าที่แสดงตอนเครื่องไม่รองรับ WebGL
 
 ---
@@ -46,6 +51,8 @@ src/
       Lights.tsx             #   ไฟ (สร้างในโค้ดทั้งหมด ไม่ใช้ไฟล์ HDR)
       CameraRig.tsx          #   ขยับกล้องเมื่อแยกชั้นหรือเลือกชิ้นส่วน
       CanvasErrorBoundary.tsx, WebGLFallback.tsx
+      kitchen/               #   ฉากครัว: เคาน์เตอร์หินอ่อน, เขียง, ผนังกระเบื้อง, หน้าต่าง, ชั้นวาง, ราวแขวนกระทะ...
+    catalog/                 # หน้า "หมวดโภชนาการ": CatalogView, CatalogCard, CatalogDetail, CatalogModelCanvas
     foods/
       FoodModel.tsx          #   วาดเมนูจากข้อมูล (ไม่รู้ว่าเป็นอาหารอะไร)
       LayerPart.tsx          #   1 ชั้น = animation แยก/ประกอบ + hover + click + highlight
@@ -53,14 +60,19 @@ src/
       parts/
         shared/              #   FoodMaterial (glow/จาง), Plate, Bowl, Sauce, ScatterInstances...
         burger/ pizza/ kaprao/ salad/
+      catalog/               #   โมเดล 3D ของอาหารในหมวดโภชนาการ + catalogRegistry.ts
     ui/                      # แผงข้อมูล, ปุ่ม, กราฟ (SVG), สลับภาษา, bottom sheet
   data/foods/*.json          # ข้อมูลเมนู 1 ไฟล์ต่อ 1 เมนู
+  data/catalog/*.json        # ข้อมูลหมวดโภชนาการ 1 ไฟล์ต่อ 1 หมวด
   lib/
     types.ts                 # รูปแบบข้อมูล (Food, Ingredient, Nutrients)
     calcNutrition.ts         # คำนวณโภชนาการตามน้ำหนัก (+ test)
     layout.ts                # คำนวณตำแหน่ง Y ของแต่ละชั้น (+ test)
     foodRepository.ts        # จุดเดียวที่โหลดข้อมูล (ย้ายไปใช้ API ได้)
     validateFood.ts          # ตรวจไฟล์ JSON ว่ากรอกครบถูกต้อง
+    catalogRepository.ts, validateCatalog.ts   # เหมือนกันแต่ใช้กับหมวดโภชนาการ
+    proceduralTextures.ts    # วาด texture ด้วย Canvas 2D (noise) → map + bumpMap
+    useHashRoute.ts          # sync หน้าปัจจุบันกับ URL (#catalog/...)
     dailyValues.ts, i18n.ts, macros.ts, hooks.ts, webgl.ts, random.ts
   store/useAppStore.ts       # state กลาง (zustand)
 ```
@@ -73,7 +85,35 @@ src/
    - `stack` ซ้อนเพิ่มอีกชั้น เช่น ชีส, เนื้อ
    - `count` เพิ่มจำนวนชิ้นในชั้นเดิม เช่น เปปเปอโรนี, มะเขือเทศ
    - `scale` ชิ้นเดิมแต่ใหญ่ขึ้น เช่น ข้าว, ซอส
-4. **คืนหน่วยความจำ GPU (dispose)** geometry ที่เขียนเป็น JSX (`<boxGeometry/>`) React Three Fiber จะ dispose ให้อัตโนมัติ ส่วน geometry ที่สร้างเองด้วย `new THREE...` ต้องห่อด้วย `useDisposable()` เสมอ (ตอนพัฒนา พิมพ์ `__NUTRI_GL__.info.memory` ใน console ของเบราว์เซอร์เพื่อเช็คว่าจำนวน geometry ไม่เพิ่มขึ้นเรื่อย ๆ หลังสลับเมนู)
+4. **Texture แบบ procedural** `proceduralTextures.ts` สร้างภาพด้วย *value noise* (สุ่มค่าบนตาราง แล้วเกลี่ยให้เรียบ จากนั้นซ้อนหลายความละเอียด) ได้ภาพ 2 แบบ คือ `map` เป็นรายละเอียดสี (ถูก*คูณ*กับสีของวัสดุ) และ `bumpMap` เป็นความสูงขาวดำที่ทำให้แสงดูขรุขระโดยไม่ต้องเพิ่มสามเหลี่ยม texture ถูก cache ไว้ จึงสร้างแค่ครั้งเดียวต่อชื่อ
+5. **แสงสมจริงโดยไม่โหลดไฟล์ HDR** `<Environment>` + `<Lightformer>` ของ drei จะวางแผงไฟ (softbox, หน้าต่าง) ไว้รอบฉากล่องหน แล้ว render ครั้งเดียวเป็น environment map วัสดุทุกชิ้นจึงได้แสงสะท้อนนุ่ม ๆ ส่วนซอส ไข่แดง และจานใช้ `clearcoat` ให้ดูเงาฉ่ำ
+6. **คืนหน่วยความจำ GPU (dispose)** geometry ที่เขียนเป็น JSX (`<boxGeometry/>`) React Three Fiber จะ dispose ให้อัตโนมัติ ส่วน geometry ที่สร้างเองด้วย `new THREE...` ต้องห่อด้วย `useDisposable()` เสมอ (ตอนพัฒนา พิมพ์ `__NUTRI_GL__.info.memory` ใน console ของเบราว์เซอร์เพื่อเช็คว่าจำนวน geometry ไม่เพิ่มขึ้นเรื่อย ๆ หลังสลับเมนู)
+
+---
+
+## วิธีเพิ่มอาหารในหมวดโภชนาการ
+
+1. หา FDC ID ใน [USDA FoodData Central](https://fdc.nal.usda.gov/) (SR Legacy)
+2. เพิ่ม object ใน `items` ของ `src/data/catalog/<หมวด>.json` ตามรูปแบบนี้
+
+   ```jsonc
+   {
+     "id": "mango",                                  // ห้ามซ้ำกับรายการอื่นทุกหมวด
+     "name": { "th": "มะม่วงสุก", "en": "Mango" },
+     "emoji": "🥭",
+     "model": "Mango",                               // ชื่อโมเดลใน catalogRegistry.ts
+     "serving": { "name": { "th": "1 ถ้วย", "en": "1 cup" }, "grams": 165 },
+     "per100g": { "kcal": 60, "protein": 0.82, "carbs": 14.98, "fat": 0.38, "sugar": 13.66, "fiber": 1.6, "sodiumMg": 1 },
+     // "notReported": ["sugar"],                    // ใส่เฉพาะเมื่อ USDA ไม่ได้ระบุค่านั้น → แสดง "–"
+     "source": { "database": "USDA FoodData Central (SR Legacy)", "fdcId": 169910, "description": "...", "url": "..." },
+     "verified": true
+   }
+   ```
+
+3. สร้างโมเดลใน `src/components/foods/catalog/` ส่วนใหญ่ประกอบจากตัวช่วยที่มีอยู่แล้วได้ เช่น `useBlobGeometry` (ก้อนรูปทรงอิสระ), `SmallBowl`, `SmallPlate`, `ScatterInstances` จากนั้นลงทะเบียนใน `catalogRegistry.ts` (ถ้ายังไม่มีโมเดล จะแสดงกล่องสีชมพูแทน)
+4. รัน `npm test` (ตรวจ JSON + ตรวจว่าอาหารในหมวดโปรตีน/ไขมันให้พลังงานจากสารอาหารนั้นมากจริง)
+
+ถ้าต้องการเพิ่ม**หมวดใหม่** ให้สร้างไฟล์ JSON ใหม่ใน `src/data/catalog/` แล้วแท็บจะขึ้นเองอัตโนมัติ
 
 ---
 
@@ -163,6 +203,11 @@ export function BreadSlice({ height }: PartProps) {
 | กะเพรา | ใบกะเพรา | USDA มีเฉพาะโหระพา/basil ฝรั่ง (#172232) ไม่มีกะเพรา (*Ocimum tenuiflorum*) |
 | กะเพรา | พริกขี้หนู | ใช้ *Peppers, hot chili, red, raw* (#170106) แทน และน้ำหนัก 1 g ต่อเม็ดเป็นค่าประมาณ |
 
+**หมวดโภชนาการ:** ไฟล์ `src/data/catalog/*.json` สร้างด้วยสคริปต์ที่คัดลอกค่าจากไฟล์ CSV ของ USDA โดยตรง (ไม่ได้พิมพ์ตัวเลขเอง) และตรวจซ้ำแล้วว่าตรงครบ 245 ค่า มีข้อควรรู้ 2 ข้อ
+
+- **ค่าที่ USDA ไม่ได้ระบุ** (`notReported`) จะแสดงเป็น "–" แทน 0: กุ้ง (น้ำตาล, ใยอาหาร), ผักบุ้ง (น้ำตาล), ถั่วฝักยาว (น้ำตาล, ใยอาหาร)
+- **ปลาหมึก:** SR Legacy มีแค่แบบดิบกับแบบชุบแป้งทอด จึงใช้ค่าแบบ*ดิบ*
+
 **หมายเหตุอาหารไทย:** ยังไม่ได้เทียบกับตารางคุณค่าทางโภชนาการอาหารไทย (INMUCAL / กรมอนามัย) เพราะเข้าถึงข้อมูลแบบตรวจสอบได้ไม่ได้ ค่ารวมของกะเพราจึงมาจากการบวกส่วนประกอบดิบตามสูตรประมาณ (ข้าว 180 g, ไก่ 80 g, น้ำมัน 1 ช้อนโต๊ะ ฯลฯ) ไม่ใช่ค่าที่วัดจากจานจริง ไข่ดาวแบบไทยที่ทอดในน้ำมันเยอะจะอมน้ำมันมากกว่าค่า USDA ด้วย
 
 <details>
@@ -216,6 +261,66 @@ export function BreadSlice({ height }: PartProps) {
 | อกไก่ย่าง (Grilled chicken) | 86 g | [171477](https://fdc.nal.usda.gov/food-details/171477/nutrients) Chicken, broilers or fryers, breast, meat only, cooked, roasted | ✅ |
 | อะโวคาโด (Avocado) | 50 g | [171705](https://fdc.nal.usda.gov/food-details/171705/nutrients) Avocados, raw, all commercial varieties | ✅ |
 | น้ำสลัดอิตาเลียน (Italian dressing) | 14.7 g | [171019](https://fdc.nal.usda.gov/food-details/171019/nutrients) Salad dressing, italian dressing, commercial, regular | ✅ |
+
+</details>
+
+<details>
+<summary>ตารางแหล่งข้อมูลของหมวดโภชนาการ (35 รายการ)</summary>
+
+#### 🍚 คาร์โบไฮเดรต / Carbohydrates
+
+| อาหาร | 1 ที่เสิร์ฟ | kcal/100 g | แหล่งข้อมูล (USDA FDC) |
+|---|---|---|---|
+| ข้าวสวย (Steamed white rice) | 1 ถ้วย = 158 g | 130 | [168878](https://fdc.nal.usda.gov/food-details/168878/nutrients) Rice, white, long-grain, regular, enriched, cooked |
+| ข้าวกล้อง (Brown rice) | 1 ถ้วย = 202 g | 123 | [169704](https://fdc.nal.usda.gov/food-details/169704/nutrients) Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program) |
+| ข้าวเหนียว (Sticky (glutinous) rice) | 1 ถ้วย = 174 g | 97 | [169711](https://fdc.nal.usda.gov/food-details/169711/nutrients) Rice, white, glutinous, unenriched, cooked |
+| ขนมปังโฮลวีต (Whole-wheat bread) | 1 แผ่น = 32 g | 252 | [172688](https://fdc.nal.usda.gov/food-details/172688/nutrients) Bread, whole-wheat, commercially prepared |
+| เส้นก๋วยเตี๋ยว (ลวก) (Rice noodles (cooked)) | 1 ถ้วย = 176 g | 108 | [168914](https://fdc.nal.usda.gov/food-details/168914/nutrients) Rice noodles, cooked |
+| พาสต้า (ต้มสุก) (Pasta (cooked)) | 1 ถ้วย = 124 g | 158 | [169737](https://fdc.nal.usda.gov/food-details/169737/nutrients) Pasta, cooked, enriched, without added salt |
+| มันฝรั่งต้ม (Boiled potato) | 1 หัวกลาง = 167 g | 86 | [170440](https://fdc.nal.usda.gov/food-details/170440/nutrients) Potatoes, boiled, cooked without skin, flesh, without salt |
+| มันเทศอบ (Baked sweet potato) | 1 หัวกลาง = 114 g | 90 | [168483](https://fdc.nal.usda.gov/food-details/168483/nutrients) Sweet potato, cooked, baked in skin, flesh, without salt |
+| ข้าวโอ๊ตต้ม (Oatmeal (cooked with water)) | 1 ถ้วย = 234 g | 71 | [173905](https://fdc.nal.usda.gov/food-details/173905/nutrients) Cereals, oats, regular and quick, unenriched, cooked with water (includes boiling and microwaving), without salt |
+| ข้าวโพดต้ม (Boiled sweet corn) | 1 ฝักกลาง = 103 g | 96 | [169999](https://fdc.nal.usda.gov/food-details/169999/nutrients) Corn, sweet, yellow, cooked, boiled, drained, without salt |
+
+#### 🍗 โปรตีน / Protein
+
+| อาหาร | 1 ที่เสิร์ฟ | kcal/100 g | แหล่งข้อมูล (USDA FDC) |
+|---|---|---|---|
+| อกไก่ (อบ) (Chicken breast (roasted)) | ½ อก = 86 g | 165 | [171477](https://fdc.nal.usda.gov/food-details/171477/nutrients) Chicken, broilers or fryers, breast, meat only, cooked, roasted |
+| สะโพกไก่ (อบ ไม่มีหนัง) (Chicken thigh (roasted, skinless)) | 1 ชิ้น = 116 g | 179 | [172388](https://fdc.nal.usda.gov/food-details/172388/nutrients) Chicken, broilers or fryers, thigh, meat only, cooked, roasted |
+| หมูสันใน (อบ) (Pork tenderloin (roasted)) | 3 ออนซ์ = 85 g | 143 | [168250](https://fdc.nal.usda.gov/food-details/168250/nutrients) Pork, fresh, loin, tenderloin, separable lean only, cooked, roasted |
+| เนื้อวัวสันนอก (ย่าง) (Beef top sirloin (broiled)) | 3 ออนซ์ = 85 g | 178 | [174054](https://fdc.nal.usda.gov/food-details/174054/nutrients) Beef, top sirloin, steak, separable lean only, trimmed to 1/8" fat, all grades, cooked, broiled |
+| แซลมอน (อบ) (Salmon, farmed (cooked)) | 3 ออนซ์ = 85 g | 206 | [175168](https://fdc.nal.usda.gov/food-details/175168/nutrients) Fish, salmon, Atlantic, farmed, cooked, dry heat |
+| ปลานิล (อบ) (Tilapia (cooked)) | 1 ชิ้น = 87 g | 128 | [175177](https://fdc.nal.usda.gov/food-details/175177/nutrients) Fish, tilapia, cooked, dry heat |
+| กุ้ง (สุก) (Shrimp (cooked)) | 3 ออนซ์ = 85 g | 99 | [175180](https://fdc.nal.usda.gov/food-details/175180/nutrients) Crustaceans, shrimp, cooked — ไม่มีข้อมูล: sugar, fiber |
+| ไข่ต้ม (Hard-boiled egg) | 1 ฟอง = 50 g | 155 | [173424](https://fdc.nal.usda.gov/food-details/173424/nutrients) Egg, whole, cooked, hard-boiled |
+| เต้าหู้แข็ง (Firm tofu) | ¼ ก้อน = 81 g | 78 | [172448](https://fdc.nal.usda.gov/food-details/172448/nutrients) Tofu, firm, prepared with calcium sulfate and magnesium chloride (nigari) |
+| ปลาหมึก (ดิบ) (Squid (raw)) | 3 ออนซ์ = 85 g | 92 | [174223](https://fdc.nal.usda.gov/food-details/174223/nutrients) Mollusks, squid, mixed species, raw |
+
+#### 🥑 ไขมัน / Fat
+
+| อาหาร | 1 ที่เสิร์ฟ | kcal/100 g | แหล่งข้อมูล (USDA FDC) |
+|---|---|---|---|
+| อะโวคาโด (Avocado) | 1 ส่วน = 50 g | 160 | [171705](https://fdc.nal.usda.gov/food-details/171705/nutrients) Avocados, raw, all commercial varieties |
+| น้ำมันมะกอก (Olive oil) | 1 ช้อนโต๊ะ = 13.5 g | 884 | [171413](https://fdc.nal.usda.gov/food-details/171413/nutrients) Oil, olive, salad or cooking |
+| ถั่วลิสงอบ (Dry-roasted peanuts) | 1 ออนซ์ = 28 g | 587 | [173806](https://fdc.nal.usda.gov/food-details/173806/nutrients) Peanuts, all types, dry-roasted, without salt |
+| อัลมอนด์ (Almonds) | 1 ออนซ์ (23 เม็ด) = 28 g | 579 | [170567](https://fdc.nal.usda.gov/food-details/170567/nutrients) Nuts, almonds |
+| เนย (เค็ม) (Butter, salted) | 1 ช้อนโต๊ะ = 14.2 g | 717 | [173410](https://fdc.nal.usda.gov/food-details/173410/nutrients) Butter, salted |
+| กะทิ (Coconut milk) | 1 ช้อนโต๊ะ = 15 g | 230 | [170172](https://fdc.nal.usda.gov/food-details/170172/nutrients) Nuts, coconut milk, raw (liquid expressed from grated meat and water) |
+| ชีสเชดดาร์ (Cheddar cheese) | 1 แผ่น = 21 g | 410 | [170899](https://fdc.nal.usda.gov/food-details/170899/nutrients) Cheese, cheddar, sharp, sliced |
+
+#### 🥦 ผักและใยอาหาร / Vegetables & fiber
+
+| อาหาร | 1 ที่เสิร์ฟ | kcal/100 g | แหล่งข้อมูล (USDA FDC) |
+|---|---|---|---|
+| บรอกโคลี (ต้ม) (Broccoli (boiled)) | ½ ถ้วย = 78 g | 35 | [169967](https://fdc.nal.usda.gov/food-details/169967/nutrients) Broccoli, cooked, boiled, drained, without salt |
+| คะน้า (สุก) (Chinese kale / gai lan (cooked)) | 1 ถ้วย = 88 g | 22 | [169392](https://fdc.nal.usda.gov/food-details/169392/nutrients) Broccoli, chinese, cooked |
+| ผักบุ้ง (ต้ม) (Water spinach / morning glory (boiled)) | 1 ถ้วย = 98 g | 20 | [169302](https://fdc.nal.usda.gov/food-details/169302/nutrients) Water convolvulus, cooked, boiled, drained, without salt — ไม่มีข้อมูล: sugar |
+| แครอท (Carrot (raw)) | 1 หัวกลาง = 61 g | 41 | [170393](https://fdc.nal.usda.gov/food-details/170393/nutrients) Carrots, raw |
+| ถั่วฝักยาว (ต้ม) (Yardlong beans (boiled)) | 1 ถ้วย = 104 g | 47 | [169223](https://fdc.nal.usda.gov/food-details/169223/nutrients) Yardlong bean, cooked, boiled, drained, without salt — ไม่มีข้อมูล: sugar, fiber |
+| กะหล่ำปลี (Cabbage (raw)) | 1 ถ้วย (ซอย) = 70 g | 25 | [169975](https://fdc.nal.usda.gov/food-details/169975/nutrients) Cabbage, raw |
+| ฟักทอง (ต้ม) (Pumpkin (boiled)) | 1 ถ้วย = 245 g | 20 | [168449](https://fdc.nal.usda.gov/food-details/168449/nutrients) Pumpkin, cooked, boiled, drained, without salt |
+| ผักโขม (ต้ม) (Spinach (boiled)) | 1 ถ้วย = 180 g | 23 | [168463](https://fdc.nal.usda.gov/food-details/168463/nutrients) Spinach, cooked, boiled, drained, without salt |
 
 </details>
 
